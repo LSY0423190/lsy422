@@ -275,6 +275,57 @@
       font-size: 12px;
     }
 
+    .lsy_allFiles {
+      padding: 54px 0 74px;
+      border-top: 1px solid var(--line);
+    }
+
+    .lsy_dirBlock {
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .lsy_dirBlock + .lsy_dirBlock { margin-top: 16px; }
+
+    .lsy_dirTitle {
+      margin: 0 0 12px;
+      color: var(--teal);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      letter-spacing: .06em;
+    }
+
+    .lsy_dirList {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 22px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+    }
+
+    .lsy_dirList li {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .lsy_dirList a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .lsy_dirList a:hover { color: var(--coral); border-bottom-color: var(--coral); }
+
+    .lsy_dirList span { color: var(--muted); font-size: 13px; }
+
     @media (max-width: 760px) {
       .page-shell { width: min(100% - 28px, 560px); }
       .topbar { padding: 18px 0; }
@@ -284,6 +335,7 @@
       .lesson-grid { grid-template-columns: 1fr; }
       .lesson-card { min-height: 220px; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .lsy_dirList { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -366,6 +418,85 @@
             </div>
             <a class="card-link" href="./font/demo_index.html">查看图标库</a>
           </article>
+        </div>
+      </section>
+
+      <section class="lsy_allFiles" id="all-files" aria-labelledby="all-files-title">
+        <div class="section-heading">
+          <h2 id="all-files-title">全站文件索引</h2>
+          <span>共 18 个 HTML 文件 · 按目录分组</span>
+        </div>
+
+        <div class="lsy_dirBlock">
+          <h3 class="lsy_dirTitle">平时/</h3>
+          <ul class="lsy_dirList">
+            <li><a href="./平时/9.2.html">9.2.html</a><span>flex布局复习</span></li>
+            <li><a href="./平时/10.9.html">10.9.html</a><span>JS对象的应用</span></li>
+            <li><a href="./平时/10.10.html">10.10.html</a><span>JS函数</span></li>
+            <li><a href="./平时/10.14.html">10.14.html</a><span>事件的冒泡与捕获</span></li>
+            <li><a href="./平时/10.14.2.html">10.14.2.html</a><span>JS内部对象</span></li>
+          </ul>
+        </div>
+
+        <div class="lsy_dirBlock">
+          <h3 class="lsy_dirTitle">font/</h3>
+          <ul class="lsy_dirList">
+            <li><a href="./font/9.9.html">9.9.html</a><span>SVG图标</span></li>
+            <li><a href="./font/9.23.html">9.23.html</a><span>数据类型与运算符</span></li>
+            <li><a href="./font/demo_index.html">demo_index.html</a><span>iconfont Demo</span></li>
+          </ul>
+        </div>
+
+        <div class="lsy_dirBlock">
+          <h3 class="lsy_dirTitle">移动端事件/</h3>
+          <ul class="lsy_dirList">
+            <li><a href="./移动端事件/index.html">index.html</a><span>移动端触摸交互 · 四关一页</span></li>
+            <li><a href="./移动端事件/lsy422-mobile-gesture.html">lsy422-mobile-gesture.html</a><span>中华美食 · 左右滑动手势卡片</span></li>
+            <li><a href="./移动端事件/lsy422-mobile-sensor.html">lsy422-mobile-sensor.html</a><span>摇一摇 · 抽今日菜谱</span></li>
+            <li><a href="./移动端事件/lsy422-mobile-zoom.html">lsy422-mobile-zoom.html</a><span>图片查看器 · 双指缩放与双击放大</span></li>
+          </ul>
+        </div>
+
+        <div class="lsy_dirBlock">
+          <h3 class="lsy_dirTitle">课堂测试8/</h3>
+          <ul class="lsy_dirList">
+            <li><a href="./课堂测试8/index.html">index.html</a><span>音乐手机</span></li>
+          </ul>
+        </div>
+
+        <div class="lsy_dirBlock">
+          <h3 class="lsy_dirTitle">课堂测试9/</h3>
+          <ul class="lsy_dirList">
+            <li><a href="./课堂测试9/index.html">index.html</a><span>大国重器光影展 · Swiper 轮播课堂任务</span></li>
+          </ul>
+        </div>
+
+        <div class="lsy_dirBlock">
+          <h3 class="lsy_dirTitle">swiper/</h3>
+          <ul class="lsy_dirList">
+            <li><a href="./swiper/index.html">index.html</a><span>正在跳转 · 大国重器光影展</span></li>
+          </ul>
+        </div>
+
+        <div class="lsy_dirBlock">
+          <h3 class="lsy_dirTitle">四级项目1/</h3>
+          <ul class="lsy_dirList">
+            <li><a href="./四级项目1/网页.html">网页.html</a><span>京东搜索-充电宝</span></li>
+          </ul>
+        </div>
+
+        <div class="lsy_dirBlock">
+          <h3 class="lsy_dirTitle">四级项目2/</h3>
+          <ul class="lsy_dirList">
+            <li><a href="./四级项目2/网页.html">网页.html</a><span>京东搜索-充电宝</span></li>
+          </ul>
+        </div>
+
+        <div class="lsy_dirBlock">
+          <h3 class="lsy_dirTitle">根目录</h3>
+          <ul class="lsy_dirList">
+            <li><a href="./tab.html">tab.html</a><span>新闻中心</span></li>
+          </ul>
         </div>
       </section>
 
