@@ -338,6 +338,52 @@
 
     .lsy_dirList span { color: var(--muted); font-size: 13px; }
 
+    .lsy_rules {
+      margin: 56px 0 0;
+      padding-top: 40px;
+      border-top: 1px solid var(--line);
+    }
+
+    .lsy_rulesGrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .lsy_ruleCard {
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: 0 8px 0 rgba(23, 35, 47, .06);
+    }
+
+    .lsy_ruleCard h4 {
+      margin: 0 0 12px;
+      color: var(--coral);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      letter-spacing: .06em;
+    }
+
+    .lsy_ruleCard p {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+    }
+
+    .lsy_ruleCode {
+      margin: 0;
+      padding: 14px 16px;
+      border-left: 3px solid var(--teal);
+      background: rgba(25, 125, 120, .07);
+      color: var(--ink);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+
     @media (max-width: 760px) {
       .page-shell { width: min(100% - 28px, 560px); }
       .topbar { padding: 18px 0; }
@@ -348,6 +394,7 @@
       .lesson-card { min-height: 220px; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
       .lsy_dirList { grid-template-columns: 1fr; }
+      .lsy_rulesGrid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -570,14 +617,6 @@
             </ul>
           </div>
         </div>
-      </section>
-
-      <details class="prompt-record">
-        <summary>本页制作提示词</summary>
-        <p>创建一个新页面，包括本目录下的所有网页的超链接，使用原生代码，不使用cdn，新页面名称为index.html，主题为刘思媛的《高级网页设计》课堂实践，美化页面，课堂目录中包含flex复习、字体图标、其余模块后续在增加。页面中包括本提示词。</p>
-      </details>
-    </main>
-
     <footer>© 刘思媛 · 高级网页设计课堂实践 · 以代码记录学习过程</footer>
   </div>
 </body>
