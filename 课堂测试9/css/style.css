@@ -458,6 +458,19 @@ code {
   border-top: 1px solid var(--lsy-line);
 }
 
+/* lsy_studentBadge：页脚学生身份徽章条，与上方制作信息隔开 */
+.lsy_studentBadge {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--lsy-line);
+  font-size: 13px;
+  color: #9fb0c7;
+}
+.lsy_studentBadge .lsy_badgeDivider {
+  margin: 0 10px;
+  color: #5c6b82;
+}
+
 /* 小屏适配 */
 @media (max-width: 640px) {
   .lsy-hero {

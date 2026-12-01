@@ -473,5 +473,26 @@ window.onscroll=function(){
     console.log("页面滚动Y：",window.scrollY);
 }
 </script>
+<!-- lsy_studentBadge：页脚学生身份徽章条，展示姓名与学号 -->
+<footer class="lsy_studentBadge">
+    <span class="lsy_badgeItem">姓名：刘思媛</span>
+    <span class="lsy_badgeDivider">|</span>
+    <span class="lsy_badgeItem">学号：24002120422</span>
+</footer>
+<style>
+/* lsy_studentBadge：页脚徽章条样式，与页面主体隔开并居中 */
+.lsy_studentBadge {
+    margin: 24px 0 16px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    border-top: 1px dashed #ddd;
+}
+.lsy_studentBadge .lsy_badgeDivider {
+    margin: 0 10px;
+    color: #bbb;
+}
+</style>
 </body>
 </html>
