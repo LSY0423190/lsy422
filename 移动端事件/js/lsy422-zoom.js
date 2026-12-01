@@ -1,4 +1,6 @@
-// 作者：刘思媛 —— 任务三：图片查看器（双指缩放 / 双击放大 / 单指拖动）
+// 姓名：刘思媛 | 学号：24002120422 |
+// 时间：2026-11-18 | 大模型：Kimi-K3
+// 功能：任务三：图片查看器（双指缩放 / 双击放大 / 单指拖动）
 (function () {
   var lsy422Stage = document.getElementById('lsy422Stage');
   var lsy422Img = document.getElementById('lsy422Img');

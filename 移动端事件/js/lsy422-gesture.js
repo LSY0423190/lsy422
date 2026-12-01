@@ -1,4 +1,6 @@
-// 作者：刘思媛 —— 任务二：左右滑动切换美食卡片
+// 姓名：刘思媛 | 学号：24002120422 |
+// 时间：2026-11-18 | 大模型：Kimi-K3
+// 功能：任务二：左右滑动切换美食卡片
 (function () {
   var lsy422Track = document.getElementById('lsy422Track');
   var lsy422Viewport = document.getElementById('lsy422Viewport');

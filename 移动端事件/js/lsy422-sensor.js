@@ -1,4 +1,6 @@
-// 作者：刘思媛 —— 任务四：摇一摇抽菜谱（devicemotion + 权限 + 降级）
+// 姓名：刘思媛 | 学号：24002120422 |
+// 时间：2026-11-18 | 大模型：Kimi-K3
+// 功能：任务四：摇一摇抽菜谱（devicemotion + 权限 + 降级）
 (function () {
   var lsy422Icon = document.getElementById('lsy422ShakeIcon');
   var lsy422Meter = document.getElementById('lsy422Meter');

@@ -1,3 +1,7 @@
+// 姓名：刘思媛 | 学号：24002120422 |
+// 时间：2026-11-04 | 大模型：Kimi-K3
+// 功能：新闻 Tab 选项卡初始化（点击按钮切换对应面板）
+
 // 初始化指定容器内的 Tab 选项卡：为按钮绑定点击监听，实现选中切换，可在页面中复用于多组选项卡
 function initTabs(containerSelector) {
   var container = document.querySelector(containerSelector);
