@@ -249,3 +249,10 @@
 - 时间：2026-12-04
 - 大模型：Kimi-K3
 - 提示词全文：参考 https://spontaneous-valkyrie-4e4229.netlify.app/target 再做一个学生成绩分析面板。要求复刻其深色底+白色圆角卡片视觉，实现班级概览（人数/总分/平均分/及格率）、各科平均分、数据操作（排序/过滤）、榜单与预警（优秀Top3/各科状元/不及格预警）、学生成绩卡片网格，运用 getElementById/reduce/map/forEach/filter/sort/querySelectorAll/classList/事件委托。输出单文件 平时/lsy_scoreboard.html 并加入首页入口。
+
+
+## 记录 #40
+
+- 时间：2026-12-04
+- 大模型：Kimi-K3
+- 提示词全文：按 https://spontaneous-valkyrie-4e4229.netlify.app/json-fetch-lesson 课件方案创建古诗卡片练习页。结构：前端 平时/lsy_poems.html（async/await fetch 从 localhost:3004/api/poems 取 JSON 渲染古诗卡片，含清空按钮与报错排雷提示）+ 平时/db/db.json（6条古诗数据）+ 平时/db/server.js（Express 接口 /api/poems，约30行，允许跨域）。已 npm install express 并启动服务验证接口返回6条JSON，首页加入口。

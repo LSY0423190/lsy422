@@ -1,3 +1,6 @@
 # 作者：刘思媛 —— 忽略 Trae 分享包缓存与截图缓存
 .trae-html-share-packages/
 .screenshots/
+
+# 忽略 Node 依赖目录（古诗卡片 db 项目用，线上 npm install 重装）
+node_modules/

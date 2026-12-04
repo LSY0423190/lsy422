@@ -1,0 +1,34 @@
+{
+  "poems": [
+    {
+      "title": "短歌行",
+      "content": "对酒当歌，人生几何！譬如朝露，去日苦多。",
+      "pic": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20chinese%20ink%20painting%20of%20ancient%20poet%20drinking%20wine%20under%20moonlight%20mountain%20landscape&image_size=square"
+    },
+    {
+      "title": "雨晴",
+      "content": "雨前初见花间蕊，雨后全无叶底花。",
+      "pic": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20ink%20painting%20of%20spring%20flowers%20after%20rain%20petals%20falling%20on%20ground&image_size=square"
+    },
+    {
+      "title": "静夜思",
+      "content": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+      "pic": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20ink%20painting%20of%20bright%20moonlight%20through%20window%20night%20scene%20nostalgia&image_size=square"
+    },
+    {
+      "title": "春晓",
+      "content": "春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。",
+      "pic": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20ink%20painting%20spring%20morning%20birds%20twittering%20falling%20flower%20petals&image_size=square"
+    },
+    {
+      "title": "登鹳雀楼",
+      "content": "白日依山尽，黄河入海流。欲穷千里目，更上一层楼。",
+      "pic": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20ink%20painting%20tall%20pavilion%20by%20yellow%20river%20sunset%20mountain&image_size=square"
+    },
+    {
+      "title": "相思",
+      "content": "红豆生南国，春来发几枝。愿君多采撷，此物最相思。",
+      "pic": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20ink%20painting%20red%20bean%20plant%20sprouting%20spring%20southern%20countryside&image_size=square"
+    }
+  ]
+}
