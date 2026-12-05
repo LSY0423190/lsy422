@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- 姓名：刘思媛 | 学号：24002120422 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据库连接 · 星河视界</title>
+  <meta name="description" content="输入 MySQL 用户名与密码，测试后端数据库连接" />
+  <link rel="stylesheet" href="css/lsy_index.css" />
+  <link rel="stylesheet" href="css/lsy_database.css" />
+</head>
+<body>
+  <canvas id="lsyBgCanvas" class="lsy-bg-canvas" aria-hidden="true"></canvas>
+  <div class="lsy-aurora lsy-aurora--one" aria-hidden="true"></div>
+  <div class="lsy-aurora lsy-aurora--two" aria-hidden="true"></div>
+
+  <div class="lsy-page">
+    <header class="lsy-hero">
+      <a class="lsy_db_back" href="index.html">← 返回首页</a>
+      <p class="lsy-eyebrow">Database · MySQL 连接测试</p>
+      <h1 class="lsy-title lsy_db_title">数据库连接</h1>
+      <p class="lsy-desc">输入 MySQL 用户名与密码，由后端建立连接并返回服务器版本信息。默认参数来自服务端配置，可直接点击连接。</p>
+    </header>
+
+    <main class="lsy-main">
+      <section class="lsy_db_panel" aria-labelledby="lsyDbFormTitle">
+        <div class="lsy_db_panel_head">
+          <h2 class="lsy_db_panel_title" id="lsyDbFormTitle">连接信息</h2>
+          <span class="lsy_db_panel_tag">mysql2 · 8422</span>
+        </div>
+
+        <form class="lsy_db_form" id="lsyDbForm" novalidate>
+          <label class="lsy_db_switch" for="lsyDbUseDefault">
+            <input class="lsy_db_checkbox" id="lsyDbUseDefault" type="checkbox" checked />
+            <span class="lsy_db_switch_text">
+              使用服务端默认账号连接
+              <em class="lsy_db_switch_hint">账号密码取自 backend/.env，不会下发到浏览器</em>
+            </span>
+          </label>
+
+          <div class="lsy_db_field">
+            <label class="lsy_db_label" for="lsyDbUser">用户名</label>
+            <input
+              class="lsy_db_input"
+              id="lsyDbUser"
+              name="lsyDbUser"
+              type="text"
+              placeholder="请输入 MySQL 用户名"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="lsy_db_field">
+            <label class="lsy_db_label" for="lsyDbPassword">密码</label>
+            <input
+              class="lsy_db_input"
+              id="lsyDbPassword"
+              name="lsyDbPassword"
+              type="password"
+              placeholder="请输入 MySQL 密码"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <div class="lsy_db_actions">
+            <button class="lsy_db_btn" id="lsyDbSubmit" type="submit">连接数据库</button>
+            <button class="lsy_db_btn lsy_db_btn--ghost" id="lsyDbReset" type="button">清空</button>
+          </div>
+        </form>
+
+        <!-- 连接状态提示：idle / loading / success / error -->
+        <div class="lsy_db_status" id="lsyDbStatus" data-state="idle" role="status" aria-live="polite">
+          等待连接，请输入用户名和密码后点击“连接数据库”。
+        </div>
+
+        <!-- 连接成功后的详细信息 -->
+        <dl class="lsy_db_result" id="lsyDbResult" hidden>
+          <div class="lsy_db_result_item">
+            <dt>主机</dt>
+            <dd id="lsyDbHostValue">-</dd>
+          </div>
+          <div class="lsy_db_result_item">
+            <dt>端口</dt>
+            <dd id="lsyDbPortValue">-</dd>
+          </div>
+          <div class="lsy_db_result_item">
+            <dt>用户名</dt>
+            <dd id="lsyDbUserValue">-</dd>
+          </div>
+          <div class="lsy_db_result_item">
+            <dt>MySQL 版本</dt>
+            <dd id="lsyDbVersionValue">-</dd>
+          </div>
+          <div class="lsy_db_result_item">
+            <dt>耗时</dt>
+            <dd id="lsyDbCostValue">-</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="lsy-footer">
+      <span>刘思媛 · 24002120422</span>
+      <span class="lsy-footer-sep">/</span>
+      <span>高级网页设计课程作业 · 2026</span>
+    </footer>
+  </div>
+
+  <!-- 复用首页的背景动画与后端健康检查 -->
+  <script src="js/lsy_index.js"></script>
+  <script src="js/lsy_database.js"></script>
+</body>
+</html>

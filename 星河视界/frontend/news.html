@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- 姓名：刘思媛 | 学号：24002120422 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科技新闻 · 星河视界</title>
+  <meta name="description" content="从 MySQL 数据库读取的科技新闻列表，数据由 /api/news 接口提供" />
+  <link rel="stylesheet" href="css/lsy_index.css" />
+  <link rel="stylesheet" href="css/lsy_news.css" />
+</head>
+<body>
+  <canvas id="lsyBgCanvas" class="lsy-bg-canvas" aria-hidden="true"></canvas>
+  <div class="lsy-aurora lsy-aurora--one" aria-hidden="true"></div>
+  <div class="lsy-aurora lsy-aurora--two" aria-hidden="true"></div>
+
+  <div class="lsy-page">
+    <header class="lsy-hero">
+      <a class="lsy_news_back" href="index.html">← 返回首页</a>
+      <p class="lsy-eyebrow">Tech News · MySQL 数据驱动</p>
+      <h1 class="lsy-title lsy_news_page_title">科技新闻</h1>
+      <p class="lsy-desc">新闻数据存放在 MySQL 的 lsy_news 表中，由后端接口实时读取，按发布时间倒序展示。</p>
+    </header>
+
+    <main class="lsy-main">
+      <!-- 顶部接口地址 -->
+      <section class="lsy_news_api" aria-label="当前调用的后端接口">
+        <span class="lsy_news_api_label">当前调用接口</span>
+        <a class="lsy_news_api_link" href="/api/news" target="_blank" rel="noopener">
+          GET http://localhost:8422/api/news
+        </a>
+      </section>
+
+      <div class="lsy_news_section_head">
+        <h2 class="lsy_news_section_title">新闻列表</h2>
+        <span class="lsy_news_count" id="lsyNewsCount">加载中…</span>
+      </div>
+
+      <div class="lsy_news_list" id="lsyNewsList" aria-live="polite"></div>
+      <p class="lsy_news_state" id="lsyNewsState" data-state="loading">正在加载新闻数据…</p>
+    </main>
+
+    <footer class="lsy-footer">
+      <span>刘思媛 · 24002120422</span>
+      <span class="lsy-footer-sep">/</span>
+      <span>高级网页设计课程作业 · 2026</span>
+    </footer>
+  </div>
+
+  <!-- 复用首页的背景动画与后端健康检查 -->
+  <script src="js/lsy_index.js"></script>
+  <script src="js/lsy_news.js"></script>
+</body>
+</html>

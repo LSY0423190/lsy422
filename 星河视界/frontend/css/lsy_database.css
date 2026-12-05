@@ -1,0 +1,262 @@
+/* 姓名：刘思媛 | 学号：24002120422 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash */
+
+.lsy_db_back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 22px;
+  color: var(--lsy-text-dim);
+  font-size: 13px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.lsy_db_back:hover {
+  color: var(--lsy-cyan);
+  transform: translateX(-3px);
+}
+
+.lsy_db_title {
+  margin-top: 18px;
+  font-size: clamp(30px, 4.6vw, 46px);
+}
+
+/* 面板 */
+.lsy_db_panel {
+  max-width: 620px;
+  padding: 28px 26px 26px;
+  border: 1px solid var(--lsy-line);
+  border-radius: var(--lsy-radius);
+  background: var(--lsy-card);
+  backdrop-filter: blur(14px);
+  animation: lsy-rise 0.9s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lsy_db_panel_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--lsy-line);
+}
+
+.lsy_db_panel_title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.lsy_db_panel_tag {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 12px;
+  color: var(--lsy-text-dim);
+}
+
+/* 表单 */
+.lsy_db_form {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.lsy_db_switch {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px dashed var(--lsy-line);
+  border-radius: 12px;
+  background: rgba(79, 209, 255, 0.05);
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.lsy_db_switch:hover {
+  border-color: rgba(79, 209, 255, 0.4);
+}
+
+.lsy_db_checkbox {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lsy_db_switch_text {
+  font-size: 14px;
+  color: var(--lsy-text);
+  line-height: 1.5;
+}
+
+.lsy_db_switch_hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--lsy-text-dim);
+}
+
+.lsy_db_field {
+  display: grid;
+  gap: 8px;
+}
+
+.lsy_db_label {
+  font-size: 13px;
+  color: var(--lsy-text-dim);
+  letter-spacing: 0.06em;
+}
+
+.lsy_db_input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--lsy-line);
+  border-radius: 12px;
+  background: rgba(6, 10, 20, 0.72);
+  color: var(--lsy-text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lsy_db_input::placeholder {
+  color: rgba(147, 161, 189, 0.6);
+}
+
+.lsy_db_input:focus {
+  border-color: rgba(79, 209, 255, 0.62);
+  box-shadow: 0 0 0 3px rgba(79, 209, 255, 0.14);
+}
+
+.lsy_db_input:disabled {
+  color: var(--lsy-text-dim);
+  background: rgba(6, 10, 20, 0.4);
+  cursor: not-allowed;
+}
+
+.lsy_db_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.lsy_db_btn {
+  padding: 11px 24px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #38bdf8, #8b5cf6);
+  color: #06101f;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.lsy_db_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -16px rgba(79, 209, 255, 0.75);
+}
+
+.lsy_db_btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+.lsy_db_btn--ghost {
+  background: rgba(148, 178, 255, 0.08);
+  border-color: var(--lsy-line);
+  color: var(--lsy-text-dim);
+}
+
+.lsy_db_btn--ghost:hover {
+  color: var(--lsy-text);
+  box-shadow: none;
+}
+
+/* 状态提示 */
+.lsy_db_status {
+  margin-top: 22px;
+  padding: 13px 16px;
+  border: 1px solid var(--lsy-line);
+  border-radius: 12px;
+  background: rgba(9, 14, 26, 0.6);
+  color: var(--lsy-text-dim);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.lsy_db_status[data-state="loading"] {
+  border-color: rgba(79, 209, 255, 0.42);
+  color: #9fdcff;
+}
+
+.lsy_db_status[data-state="success"] {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+}
+
+.lsy_db_status[data-state="error"] {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}
+
+/* 连接结果 */
+.lsy_db_result {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--lsy-line);
+}
+
+.lsy_db_result_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.lsy_db_result_item dt {
+  color: var(--lsy-text-dim);
+  letter-spacing: 0.04em;
+}
+
+.lsy_db_result_item dd {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Consolas", "Courier New", monospace;
+  word-break: break-all;
+}
+
+@media (max-width: 640px) {
+  .lsy_db_panel {
+    padding: 22px 18px;
+  }
+
+  .lsy_db_btn {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lsy_db_panel {
+    animation: none;
+  }
+
+  .lsy_db_btn,
+  .lsy_db_back {
+    transition: none;
+  }
+}

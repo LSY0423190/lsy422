@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- 姓名：刘思媛 | 学号：24002120422 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星河视界 · 刘思媛的网页作品站</title>
+  <meta name="description" content="高级网页设计课程作业：刘思媛的个人网页作品展示站" />
+  <link rel="stylesheet" href="css/lsy_index.css" />
+</head>
+<body>
+  <!-- 背景动画画布 -->
+  <canvas id="lsyBgCanvas" class="lsy-bg-canvas" aria-hidden="true"></canvas>
+  <div class="lsy-aurora lsy-aurora--one" aria-hidden="true"></div>
+  <div class="lsy-aurora lsy-aurora--two" aria-hidden="true"></div>
+
+  <div class="lsy-page">
+    <!-- 顶部信息区 -->
+    <header class="lsy-hero">
+      <p class="lsy-eyebrow">Advanced Web Design · 课程作业</p>
+      <h1 class="lsy-title">
+        星河视界<span class="lsy-title-sep">/</span><span class="lsy-title-sub">个人网页作品站</span>
+      </h1>
+      <p class="lsy-desc">以原生 HTML、CSS、JavaScript 构建页面与动效，Node.js + Express 提供接口，MySQL 存储业务数据。</p>
+
+      <ul class="lsy-meta">
+        <li class="lsy-meta-item">
+          <span class="lsy-meta-label">姓名</span>
+          <span class="lsy-meta-value">刘思媛</span>
+        </li>
+        <li class="lsy-meta-item">
+          <span class="lsy-meta-label">学号</span>
+          <span class="lsy-meta-value">24002120422</span>
+        </li>
+        <li class="lsy-meta-item">
+          <span class="lsy-meta-label">项目名称</span>
+          <span class="lsy-meta-value">星河视界 · 个人网页作品站</span>
+        </li>
+        <li class="lsy-meta-item">
+          <span class="lsy-meta-label">项目类别</span>
+          <span class="lsy-meta-value">自选、模仿</span>
+        </li>
+      </ul>
+    </header>
+
+    <!-- 页面导航 -->
+    <main class="lsy-main">
+      <section class="lsy-nav-section" aria-labelledby="lsyNavTitle">
+        <div class="lsy-section-head">
+          <h2 class="lsy-section-title" id="lsyNavTitle">页面导航</h2>
+          <span class="lsy-section-count">已上线 4 个页面</span>
+        </div>
+
+        <div class="lsy-nav-grid">
+          <a class="lsy-nav-card lsy-nav-card--active" href="index.html">
+            <span class="lsy-nav-index">01</span>
+            <h3 class="lsy-nav-name">首页</h3>
+            <p class="lsy-nav-desc">项目介绍与全部页面入口，含 Canvas 背景动画</p>
+            <span class="lsy-nav-path">index.html</span>
+            <span class="lsy-nav-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="lsy-nav-card lsy-nav-card--active" href="database.html">
+            <span class="lsy-nav-index">02</span>
+            <h3 class="lsy-nav-name">数据库连接</h3>
+            <p class="lsy-nav-desc">输入用户名与密码，测试 MySQL 连接并查看服务器信息</p>
+            <span class="lsy-nav-path">database.html</span>
+            <span class="lsy-nav-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="lsy-nav-card lsy-nav-card--active" href="news.html">
+            <span class="lsy-nav-index">03</span>
+            <h3 class="lsy-nav-name">科技新闻</h3>
+            <p class="lsy-nav-desc">从 MySQL 的 lsy_news 表读取新闻，经 /api/news 接口展示</p>
+            <span class="lsy-nav-path">news.html</span>
+            <span class="lsy-nav-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="lsy-nav-card lsy-nav-card--active" href="gallery.html">
+            <span class="lsy-nav-index">04</span>
+            <h3 class="lsy-nav-name">图文列表</h3>
+            <p class="lsy-nav-desc">读取 lsy_gallery 表，以“上图下文”网格展示图文内容</p>
+            <span class="lsy-nav-path">gallery.html</span>
+            <span class="lsy-nav-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <div class="lsy-nav-card lsy-nav-card--pending">
+            <span class="lsy-nav-index">05</span>
+            <h3 class="lsy-nav-name">更多页面</h3>
+            <p class="lsy-nav-desc">后续完成的 HTML 页面会在此处追加超链接入口</p>
+            <span class="lsy-nav-path">coming soon</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lsy-footer">
+      <span>刘思媛 · 24002120422</span>
+      <span class="lsy-footer-sep">/</span>
+      <span>高级网页设计课程作业 · 2026</span>
+    </footer>
+  </div>
+
+  <script src="js/lsy_index.js"></script>
+</body>
+</html>
