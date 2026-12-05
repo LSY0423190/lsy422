@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- 春晓：春晨枝上啼鸟，落花 -->
+  <defs>
+    <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8f0e0"/>
+      <stop offset="1" stop-color="#f7f0e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky4)"/>
+  <!-- 朝阳 -->
+  <circle cx="330" cy="60" r="26" fill="#f2d8a0" opacity="0.9"/>
+  <!-- 树枝 -->
+  <path d="M0,180 Q120,160 220,120 Q300,90 400,100" stroke="#6b5236" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M180,135 Q190,100 210,85" stroke="#6b5236" stroke-width="4" fill="none"/>
+  <!-- 鸟 -->
+  <g transform="translate(215,80)">
+    <ellipse cx="0" cy="0" rx="12" ry="8" fill="#4a5a6a"/>
+    <circle cx="10" cy="-4" r="5" fill="#4a5a6a"/>
+    <path d="M14,-5 L20,-3 L14,-1 Z" fill="#e8a83a"/>
+    <circle cx="11" cy="-5" r="1" fill="#fff"/>
+  </g>
+  <!-- 花 -->
+  <g fill="#f2b8c2">
+    <circle cx="100" cy="165" r="8"/>
+    <circle cx="160" cy="145" r="7"/>
+    <circle cx="260" cy="110" r="8"/>
+    <circle cx="340" cy="100" r="7"/>
+  </g>
+  <!-- 飘落花瓣 -->
+  <g fill="#f6c8d0">
+    <ellipse cx="120" cy="220" rx="7" ry="4" transform="rotate(20 120 220)"/>
+    <ellipse cx="220" cy="240" rx="6" ry="4" transform="rotate(-30 220 240)"/>
+    <ellipse cx="310" cy="210" rx="7" ry="4" transform="rotate(45 310 210)"/>
+    <ellipse cx="170" cy="270" rx="6" ry="4" transform="rotate(10 170 270)"/>
+  </g>
+</svg>

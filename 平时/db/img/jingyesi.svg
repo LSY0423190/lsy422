@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- 静夜思：窗前明月 -->
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2536"/>
+      <stop offset="1" stop-color="#3d4a63"/>
+    </linearGradient>
+    <radialGradient id="moon3" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffde8"/>
+      <stop offset="1" stop-color="#e8d9a8"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky3)"/>
+  <!-- 窗 -->
+  <g>
+    <rect x="90" y="40" width="200" height="180" fill="#f5efe3" stroke="#8b7a5a" stroke-width="6"/>
+    <line x1="190" y1="40" x2="190" y2="220" stroke="#8b7a5a" stroke-width="4"/>
+    <line x1="90" y1="130" x2="290" y2="130" stroke="#8b7a5a" stroke-width="4"/>
+  </g>
+  <!-- 窗外月 -->
+  <circle cx="240" cy="90" r="30" fill="url(#moon3)"/>
+  <!-- 月光洒在床前 -->
+  <path d="M90,220 L290,220 L320,300 L60,300 Z" fill="#e8e0c8" opacity="0.35"/>
+  <!-- 床 -->
+  <rect x="40" y="230" width="140" height="30" fill="#6b5a44"/>
+  <rect x="40" y="215" width="30" height="45" fill="#5a4a36"/>
+  <!-- 霜点 -->
+  <g fill="#fff" opacity="0.7">
+    <circle cx="150" cy="260" r="2"/>
+    <circle cx="200" cy="270" r="2"/>
+    <circle cx="250" cy="258" r="2"/>
+    <circle cx="180" cy="280" r="2"/>
+  </g>
+</svg>

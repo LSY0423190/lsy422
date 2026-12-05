@@ -6,6 +6,9 @@ const path = require('path');
 const app = express();
 const lsy_port = 3004;
 
+// ⑥ 静态托管 img 目录：让页面能直接访问本地 SVG 意境图
+app.use('/img', express.static(path.join(__dirname, 'img')));
+
 // ① 定义 GET 接口：/api/poems
 app.get('/api/poems', (req, res) => {
   // ② 读 db.json（字符串）→ JSON.parse 转对象
