@@ -4,3 +4,6 @@
 
 # 忽略 Node 依赖目录（古诗卡片 db 项目用，线上 npm install 重装）
 node_modules/
+
+# 复制过来的 高级网页设计3 整包（含 node_modules / .env / uploads），不纳入 git
+/高级网页设计3/
