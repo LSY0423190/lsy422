@@ -256,3 +256,15 @@
 - 时间：2026-12-04
 - 大模型：Kimi-K3
 - 提示词全文：按 https://spontaneous-valkyrie-4e4229.netlify.app/json-fetch-lesson 课件方案创建古诗卡片练习页。结构：前端 平时/lsy_poems.html（async/await fetch 从 localhost:3004/api/poems 取 JSON 渲染古诗卡片，含清空按钮与报错排雷提示）+ 平时/db/db.json（6条古诗数据）+ 平时/db/server.js（Express 接口 /api/poems，约30行，允许跨域）。已 npm install express 并启动服务验证接口返回6条JSON，首页加入口。
+
+## 2026-12-05 | 模型：Kimi-K3
+提示词原文：D:\联想\高级网页设计3`https://spontaneous-valkyrie-4e4229.netlify.app/llm-app-lesson完成知识库文件上传功能，构建2个知识库文件，完成基于知识库的问答，支持doc和docx，ppt，完成知识库管理（RAG）：基于本地文件（如 PDF/TXT）上传、解析，构建专属自动客服或问答系统，包括知识库文件上传模块。在控制台输出发送给大模型的数据和接受自大模型的数据。完成图像识别功能，上传图片，返回该图片的描述，使用已有的api-key和模型。实现一个语音识别的功能，使用七牛的Qwen-Audio-3.0-ASR-Flash模型，输入语音，输出文字。
+
+## 2026-12-05 | 模型：Kimi-K3
+提示词原文：好的，把这两个任务都补齐（任务二：客服人设改造 + 任务三：多平台热切换）
+
+## 2026-12-05 13:51:05 | 模型：Kimi-K3
+提示词原文：`d:/联想/高级网页设计/AGENTS.md`我每次跟你的聊天记录每句话都要同步到`d:/联想/高级网页设计/liusiyuan_prompt.md`不能只是简答你一句话
+
+## 2026-12-05 13:51:56 | 模型：Kimi-K3
+提示词原文：好的，提交推送
