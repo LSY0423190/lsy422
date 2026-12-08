@@ -17,9 +17,9 @@ function lsy_closeAdmin() {
   window.scrollTo(0, 0);
 }
 
-// 页面初始化：绑定「我」Tab 进入后台、返回推荐流按钮
+// 页面初始化：绑定「进入后台管理」链接、返回推荐流按钮
 function lsy_mineInit() {
-  document.getElementById('lsy_tabMe').addEventListener('click', function (e) {
+  document.getElementById('lsy_enterAdmin').addEventListener('click', function (e) {
     e.preventDefault();
     lsy_openAdmin();
   });

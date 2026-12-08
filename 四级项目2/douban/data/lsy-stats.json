@@ -1,0 +1,12 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "stats": [
+      { "title": "今日浏览", "value": "12,480", "trend": "+12.5%" },
+      { "title": "新增用户", "value": "326", "trend": "+8.2%" },
+      { "title": "待审评论", "value": "48", "trend": "-5.1%" },
+      { "title": "内容总数", "value": "2,315", "trend": "+2.4%" }
+    ]
+  }
+}

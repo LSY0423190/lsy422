@@ -1,0 +1,216 @@
+/* ============================================================
+   豆瓣书影音后台管理页
+   姓名：刘思媛 | 学号：24002120422 | 时间：2026-12-08 | 大模型：Kimi-K3
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f0f2f5;
+  color: #222;
+}
+
+.lsy_admin { display: flex; min-height: 100vh; }
+
+/* ---------- 侧边栏 ---------- */
+.lsy_sidebar {
+  width: 220px;
+  flex: none;
+  background: #1f2733;
+  color: #cfd8e3;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: width .25s ease;
+}
+.lsy_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.lsy_logo {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: #00b51d;
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+  text-align: center;
+  line-height: 34px;
+}
+.lsy_brandText { font-size: 16px; font-weight: 700; color: #fff; }
+.lsy_menu { flex: 1; padding: 14px 0; }
+.lsy_menuItem {
+  display: block;
+  padding: 13px 22px;
+  font-size: 15px;
+  color: #aab4c2;
+  text-decoration: none;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+.lsy_menuItem:hover { background: rgba(255,255,255,.05); color: #fff; }
+.lsy_menuItem.lsy_menuOn {
+  background: rgba(0,181,29,.15);
+  color: #00b51d;
+  border-left-color: #00b51d;
+}
+.lsy_sidebarFoot {
+  padding: 16px 22px;
+  font-size: 13px;
+  color: #6b7684;
+  border-top: 1px solid rgba(255,255,255,.08);
+  white-space: nowrap;
+}
+
+/* ---------- 折叠按钮 ---------- */
+.lsy_collapseBtn {
+  position: absolute;
+  top: 24px;
+  right: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #00b51d;
+  color: #fff;
+  font-size: 11px;
+  line-height: 22px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform .25s ease;
+}
+.lsy_collapseBtn:hover { background: #00a31a; }
+
+/* 折叠状态：窄栏仅图标 */
+.lsy_sidebar.lsy_sideClosed { width: 64px; }
+.lsy_sidebar.lsy_sideClosed .lsy_brandText,
+.lsy_sidebar.lsy_sideClosed .lsy_menuText,
+.lsy_sidebar.lsy_sideClosed .lsy_sidebarFoot { display: none; }
+.lsy_sidebar.lsy_sideClosed .lsy_brand { justify-content: center; padding: 22px 0; }
+.lsy_sidebar.lsy_sideClosed .lsy_menuItem { text-align: center; padding: 14px 0; font-size: 18px; }
+.lsy_sidebar.lsy_sideClosed .lsy_collapseBtn { transform: rotate(180deg); }
+
+/* ---------- 主区域 ---------- */
+.lsy_main { flex: 1; padding: 22px 26px; overflow-x: auto; }
+.lsy_topbar, .lsy_topbarAdmin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.lsy_pageTitle { font-size: 22px; font-weight: 800; }
+.lsy_adminTag {
+  background: #e6f9e9;
+  color: #00b51d;
+  border-radius: 14px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- 视图切换 ---------- */
+.lsy_view { display: none; }
+.lsy_view.lsy_viewOn { display: block; animation: lsy_fade .2s ease; }
+@keyframes lsy_fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 统计卡片 ---------- */
+.lsy_statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.lsy_statCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+.lsy_statCard h3 { font-size: 14px; color: #999; font-weight: 400; }
+.lsy_statValue { margin-top: 10px; font-size: 28px; font-weight: 800; color: #222; }
+.lsy_statTrend { margin-top: 8px; font-size: 13px; color: #00b51d; }
+.lsy_statTrend.lsy_down { color: #e5484d; }
+
+/* ---------- 面板盒 ---------- */
+.lsy_panelBox {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+.lsy_boxTitle { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+.lsy_activityList p { padding: 9px 0; border-bottom: 1px solid #f2f2f2; font-size: 14px; color: #555; }
+.lsy_activityList p:last-child { border-bottom: none; }
+.lsy_activityList b { color: #00b51d; }
+
+/* ---------- 工具栏 ---------- */
+.lsy_toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.lsy_searchInput {
+  width: 260px;
+  padding: 9px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+.lsy_searchInput:focus { border-color: #00b51d; }
+.lsy_tip { font-size: 14px; color: #999; }
+.lsy_btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.lsy_btnPrimary { background: #00b51d; color: #fff; }
+.lsy_btnPrimary:hover { background: #00a31a; }
+
+/* ---------- 表格 ---------- */
+.lsy_table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+.lsy_table th, .lsy_table td {
+  padding: 13px 14px;
+  text-align: left;
+  font-size: 14px;
+  border-bottom: 1px solid #f2f2f2;
+}
+.lsy_table th { background: #fafafa; color: #999; font-weight: 600; font-size: 13px; }
+.lsy_table tr:hover td { background: #f9fbf9; }
+.lsy_loading { text-align: center; color: #bbb; padding: 30px !important; }
+
+/* 状态徽章 */
+.lsy_badge {
+  display: inline-block;
+  border-radius: 10px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.lsy_badgeGreen { background: #e6f9e9; color: #00b51d; }
+.lsy_badgeOrange { background: #fff3e0; color: #f57c00; }
+
+/* 操作按钮 */
+.lsy_opBtn {
+  border: none;
+  background: none;
+  font-size: 13px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+.lsy_opGreen { color: #00b51d; }
+.lsy_opRed { color: #e5484d; }
+.lsy_opGray { color: #999; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 800px) {
+  .lsy_statGrid { grid-template-columns: repeat(2, 1fr); }
+}
