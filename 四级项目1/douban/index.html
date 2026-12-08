@@ -1,0 +1,113 @@
+<!--
+  作者：刘思媛
+  建立时间：2026-12-08
+  使用大模型：Kimi-K3
+  功能名称：豆瓣书影音 · 单页应用入口（整合首页/书影音/我的）
+-->
+<!--
+  姓名：刘思媛 | 学号：24002120422 |
+  时间：2026-12-08 | 大模型：Kimi-K3
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豆瓣书影音 · 单页（刘思媛 24002120422）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+  body { display: flex; flex-direction: column; background: #f2f3f5; }
+
+  /* 顶部小条：当前页面标题 */
+  .lsy_spaTop {
+    background: #1f2733;
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lsy_spaTitle { font-size: 14px; font-weight: 700; }
+  .lsy_spaTag { font-size: 12px; color: #00b51d; }
+
+  /* iframe 容器：填满剩余高度 */
+  .lsy_spaBody { flex: 1; position: relative; overflow: hidden; }
+  .lsy_spaFrame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+  }
+  .lsy_spaFrame.lsy_frameOn { display: block; }
+
+  /* 底部 Tab */
+  .lsy_spaTabbar {
+    background: #fff;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 16px;
+  }
+  .lsy_spaTab {
+    text-align: center;
+    cursor: pointer;
+    font-size: 12px;
+    color: #999;
+    padding: 4px 16px;
+    border-radius: 8px;
+  }
+  .lsy_spaTab span { display: block; font-size: 22px; margin-bottom: 2px; }
+  .lsy_spaTab.lsy_tabActive { color: #00b51d; font-weight: 700; background: #e6f9e9; }
+</style>
+</head>
+<body>
+
+  <div class="lsy_spaTop">
+    <span class="lsy_spaTitle" id="lsy_spaTitle">首页</span>
+    <span class="lsy_spaTag">刘思媛 24002120422</span>
+  </div>
+
+  <div class="lsy_spaBody">
+    <iframe class="lsy_spaFrame lsy_frameOn" data-src="home.html" src="home.html"></iframe>
+    <iframe class="lsy_spaFrame" data-src="douban.html"></iframe>
+    <iframe class="lsy_spaFrame" data-src="mine.html"></iframe>
+  </div>
+
+  <nav class="lsy_spaTabbar">
+    <div class="lsy_spaTab lsy_tabActive" data-frame="0" data-title="首页"><span>🏠</span>首页</div>
+    <div class="lsy_spaTab" data-frame="1" data-title="书影音"><span>🎬</span>书影音</div>
+    <div class="lsy_spaTab" data-frame="2" data-title="我的"><span>👤</span>我的</div>
+  </nav>
+
+<script>
+  // 底部 Tab 切换：激活对应 iframe + 懒加载其余 iframe
+  function lsy_spaSwitch(idx) {
+    var frames = document.querySelectorAll('.lsy_spaFrame');
+    var tabs = document.querySelectorAll('.lsy_spaTab');
+    for (var i = 0; i < frames.length; i++) {
+      frames[i].classList.remove('lsy_frameOn');
+      tabs[i].classList.remove('lsy_tabActive');
+      // 懒加载：第一次切到时才 iframe.src
+      if (i === idx && !frames[i].getAttribute('src')) {
+        frames[i].src = frames[i].getAttribute('data-src');
+      }
+    }
+    frames[idx].classList.add('lsy_frameOn');
+    tabs[idx].classList.add('lsy_tabActive');
+    document.getElementById('lsy_spaTitle').textContent = tabs[idx].getAttribute('data-title');
+  }
+
+  // 初始化 Tab 绑定
+  var lsy_tabs = document.querySelectorAll('.lsy_spaTab');
+  for (var i = 0; i < lsy_tabs.length; i++) {
+    lsy_tabs[i].addEventListener('click', function () {
+      lsy_spaSwitch(parseInt(this.getAttribute('data-frame')));
+    });
+  }
+</script>
+
+</body>
+</html>

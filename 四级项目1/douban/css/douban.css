@@ -1,0 +1,374 @@
+/* ============================================================
+   手机端豆瓣书影音首页还原
+   姓名：刘思媛 | 学号：24002120422 | 时间：2026-12-08 | 大模型：Kimi-K3
+   ============================================================ */
+
+/* ---------- 基础重置 ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; }
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: #e9e9e9;
+  color: #222;
+}
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* 手机外框：模拟 390px 宽的手机屏 */
+.lsy_phone {
+  position: relative;
+  width: 390px;
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #fff;
+  overflow-x: hidden;
+  padding-bottom: 90px;
+}
+
+/* ---------- 顶部栏 ---------- */
+.lsy_topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px 10px;
+}
+.lsy_hamburger { display: inline-flex; flex-direction: column; gap: 5px; width: 22px; }
+.lsy_hamburger i { display: block; height: 2.5px; border-radius: 2px; background: #00b51d; }
+.lsy_hamburger i:nth-child(1) { width: 22px; }
+.lsy_hamburger i:nth-child(2) { width: 16px; }
+.lsy_hamburger i:nth-child(3) { width: 22px; }
+
+.lsy_search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f2f3f5;
+  border-radius: 20px;
+  padding: 9px 14px;
+}
+.lsy_searchIcon { width: 18px; height: 18px; flex: none; }
+.lsy_searchIcon svg { width: 100%; height: 100%; }
+.lsy_searchText { color: #999; font-size: 14px; white-space: nowrap; overflow: hidden; }
+
+.lsy_topIcon { width: 26px; height: 26px; flex: none; }
+.lsy_topIcon svg { width: 100%; height: 100%; }
+
+/* ---------- 频道 Tab ---------- */
+.lsy_channels {
+  display: flex;
+  gap: 26px;
+  padding: 6px 16px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  overflow-x: auto;
+}
+.lsy_channel {
+  font-size: 17px;
+  color: #999;
+  white-space: nowrap;
+  padding-bottom: 8px;
+  position: relative;
+  cursor: pointer;
+}
+.lsy_channel.lsy_active { color: #222; font-weight: 700; }
+.lsy_channel.lsy_active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -1px;
+  width: 26px;
+  height: 3.5px;
+  border-radius: 2px;
+  background: #222;
+}
+
+/* ---------- 面板显隐 ---------- */
+.lsy_panel { display: none; padding: 18px 16px 0; }
+.lsy_panel.lsy_active { display: block; animation: lsy_fadeIn .25s ease; }
+@keyframes lsy_fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 快捷入口四宫格 ---------- */
+.lsy_quickGrid { display: flex; justify-content: space-between; gap: 10px; }
+.lsy_quick {
+  flex: 1;
+  background: #f7f7f8;
+  border-radius: 14px;
+  padding: 16px 0 12px;
+  text-align: center;
+}
+.lsy_quickIcon { width: 34px; height: 34px; margin: 0 auto 6px; }
+.lsy_quickIcon svg { width: 100%; height: 100%; }
+.lsy_quick p { font-size: 13px; color: #555; }
+
+/* ---------- 区块标题行 ---------- */
+.lsy_sectionHead {
+  display: flex;
+  align-items: baseline;
+  margin: 28px 0 16px;
+}
+.lsy_sectionTab { font-size: 22px; font-weight: 800; color: #222; cursor: pointer; }
+.lsy_sectionTab + .lsy_sectionTab { color: #999; font-weight: 400; margin-left: 14px; }
+.lsy_sectionTab::after {
+  content: "";
+  display: inline-block;
+  height: 20px;
+  width: 1px;
+  background: #ddd;
+  margin-left: 14px;
+  vertical-align: -3px;
+}
+.lsy_sectionTab:last-of-type::after { display: none; }
+.lsy_all { margin-left: auto; font-size: 14px; color: #999; }
+.lsy_sectionTitle { font-size: 22px; font-weight: 800; color: #222; }
+.lsy_mt { margin-top: 28px; margin-bottom: 14px; }
+
+/* ---------- 横滑卡片行（电影/电视） ---------- */
+.lsy_cardRow {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.lsy_cardRow::-webkit-scrollbar { display: none; }
+.lsy_movieCard { flex: 0 0 118px; }
+.lsy_cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #eee;
+}
+.lsy_fav {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(0,0,0,.35);
+  color: #fff;
+  font-size: 15px;
+  line-height: 26px;
+  text-align: center;
+}
+.lsy_cardName {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lsy_stars { margin-top: 5px; font-size: 13px; color: #f5a623; letter-spacing: 1px; }
+.lsy_stars em { color: #f5a623; font-style: normal; margin-left: 4px; }
+.lsy_noScore { margin-top: 5px; font-size: 13px; color: #999; }
+
+/* ---------- 双卡片（国内即将上映/全球值得期待） ---------- */
+.lsy_dualCards { display: flex; gap: 12px; margin-top: 26px; }
+.lsy_dualCard {
+  flex: 1;
+  background: #f7f7f8;
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 120px;
+}
+.lsy_dualCard h3 { font-size: 19px; font-weight: 700; color: #333; }
+.lsy_dualCard p { margin-top: 14px; font-size: 15px; color: #999; line-height: 1.5; }
+.lsy_thumb {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.15);
+  overflow: hidden;
+}
+.lsy_thumb img { width: 100%; height: 100%; object-fit: cover; }
+.lsy_wideCard { margin-top: 22px; flex-direction: row; align-items: center; }
+.lsy_wideCard .lsy_thumb { position: static; width: 84px; height: 84px; margin-left: auto; }
+
+/* ---------- 榜单横幅 ---------- */
+.lsy_banner {
+  margin-top: 28px;
+  border-radius: 14px;
+  padding: 40px 20px;
+  color: #fff;
+  min-height: 110px;
+}
+.lsy_banner span { font-size: 13px; opacity: .85; }
+.lsy_banner h2 { margin-top: 10px; font-size: 24px; font-weight: 800; letter-spacing: 2px; }
+.lsy_bannerBlue { background: linear-gradient(120deg, #0b3d91, #1565c0); }
+.lsy_bannerCyan { background: linear-gradient(120deg, #00838f, #00acc1); }
+.lsy_bannerGray { background: #f0f1f3; color: #333; }
+.lsy_bannerOrange { color: #f5a623 !important; font-weight: 700; }
+.lsy_bannerRight { float: right; color: #999 !important; font-size: 12px; }
+
+/* ---------- 筛选 chips ---------- */
+.lsy_chips { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-bottom: 16px; }
+.lsy_chips::-webkit-scrollbar { display: none; }
+.lsy_chip {
+  flex: none;
+  background: #f2f3f5;
+  border-radius: 16px;
+  padding: 7px 16px;
+  font-size: 14px;
+  color: #555;
+  white-space: nowrap;
+}
+.lsy_chip.lsy_chipOn { background: #e6f9e9; color: #00b51d; font-weight: 700; }
+
+/* ---------- 读书：横向长条书卡 ---------- */
+.lsy_bookRow { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+.lsy_bookRow::-webkit-scrollbar { display: none; }
+.lsy_bookCard {
+  flex: 0 0 320px;
+  display: flex;
+  gap: 14px;
+  background: #f7f7f8;
+  border-radius: 14px;
+  padding: 16px;
+}
+.lsy_bookCover {
+  width: 78px;
+  height: 110px;
+  border-radius: 6px;
+  flex: none;
+  box-shadow: 0 3px 8px rgba(0,0,0,.15);
+  overflow: hidden;
+}
+.lsy_bookCover img { width: 100%; height: 100%; object-fit: cover; }
+.lsy_bookInfo h3 { font-size: 17px; font-weight: 700; }
+.lsy_bookMeta { margin-top: 6px; font-size: 12px; color: #999; }
+.lsy_bookTags { margin-top: 8px; display: flex; gap: 8px; }
+.lsy_bookTags span { background: #fff; border-radius: 6px; padding: 3px 10px; font-size: 12px; color: #666; }
+.lsy_bookDesc { margin-top: 10px; font-size: 12px; color: #999; line-height: 1.6; }
+
+/* ---------- 海报型榜单横幅（读书） ---------- */
+.lsy_posterBanner { position: relative; border-radius: 14px; overflow: hidden; height: 200px; }
+.lsy_posterBanner > img { position: absolute; inset: 0; filter: brightness(.55); }
+.lsy_posterMask { position: relative; padding: 18px; color: #fff; height: 100%; }
+.lsy_posterTag { font-size: 12px; opacity: .85; }
+.lsy_posterMask h2 { margin-top: 6px; font-size: 24px; font-weight: 800; }
+.lsy_rank { margin-top: 16px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.lsy_rank i { font-style: normal; background: #fff; color: #333; width: 18px; height: 18px; font-size: 12px; line-height: 18px; text-align: center; border-radius: 4px; }
+.lsy_rank em { color: #f5a623; font-style: normal; }
+
+/* ---------- 播客卡片 ---------- */
+.lsy_podcastRow { display: flex; gap: 12px; }
+.lsy_podcastCard {
+  flex: 1;
+  border-radius: 16px;
+  padding: 16px;
+  background: #efe9e2;
+  color: #333;
+}
+.lsy_podcastCard:last-child { background: #3a2e28; color: #fff; }
+.lsy_podcastCover {
+  height: 150px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.lsy_coverBeige { background: #f6e9e4; }
+.lsy_coverDark { background: #2d3436; }
+.lsy_podcastName { margin-top: 12px; font-size: 13px; opacity: .8; }
+.lsy_podcastEp { margin-top: 8px; font-size: 15px; line-height: 1.5; }
+.lsy_podcastTime { margin-top: 10px; font-size: 12px; opacity: .6; }
+.lsy_podcastBar { margin-top: 14px; display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+.lsy_plusList { font-size: 18px; font-weight: 700; }
+.lsy_playBtn {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #fff; color: #f57c00;
+  font-size: 15px; text-align: center; line-height: 40px;
+}
+.lsy_podcastCard:last-child .lsy_playBtn { background: #f57c00; color: #fff; }
+
+/* 播客广告条 */
+.lsy_podcastAd {
+  margin-top: 18px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(100deg, #5b4a42, #8a786f);
+  color: #fff;
+  padding: 18px;
+  position: relative;
+  min-height: 120px;
+}
+.lsy_podcastAdText p { font-size: 13px; opacity: .9; }
+.lsy_podcastAdText h3 { margin-top: 10px; font-size: 20px; line-height: 1.5; font-weight: 800; }
+.lsy_adPlay {
+  position: absolute; right: 16px; bottom: 14px;
+  background: rgba(0,0,0,.45);
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* ---------- 音乐：3列专辑格 ---------- */
+.lsy_albumGrid { display: flex; flex-wrap: wrap; gap: 16px 12px; }
+.lsy_album { flex: 0 0 calc(33.33% - 8px); }
+.lsy_albumName { margin-top: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lsy_albumArtist { margin-top: 3px; font-size: 12px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 新碟子tab */
+.lsy_subTabs { display: flex; gap: 22px; border-bottom: 1px solid #f0f0f0; margin-bottom: 16px; }
+.lsy_subTab { font-size: 16px; color: #999; padding-bottom: 8px; position: relative; }
+.lsy_subTab.lsy_subOn { color: #222; font-weight: 700; }
+.lsy_subTab.lsy_subOn::after {
+  content: ""; position: absolute; left: 0; bottom: -1px;
+  width: 24px; height: 3px; border-radius: 2px; background: #222;
+}
+
+/* ---------- 同城 ---------- */
+.lsy_cityBar {
+  display: flex; justify-content: space-between;
+  font-size: 16px; color: #555;
+  padding: 4px 2px;
+}
+.lsy_cityBar b { color: #00b51d; font-weight: 700; }
+.lsy_cityRow { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; }
+.lsy_cityRow::-webkit-scrollbar { display: none; }
+.lsy_cityCard { flex: 0 0 130px; }
+.lsy_cityName { margin-top: 8px; font-size: 13px; line-height: 1.5; color: #333; }
+.lsy_cityDate { margin-top: 5px; font-size: 12px; color: #999; }
+
+/* ---------- 底部占位 ---------- */
+.lsy_bottomSpace { height: 20px; }
+
+/* ---------- 底部Tabbar（与 home/mine 完全一致） ---------- */
+.lsy_tabbar {
+  position: fixed;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 390px; max-width: 100%;
+  background: #fff;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-around;
+  padding: 4px 0 6px;
+}
+.lsy_tab { flex: 1; text-align: center; color: #999; font-size: 12px; width: 78px; }
+.lsy_tab svg { width: 24px; height: 24px; margin: 0 auto 2px; display: block; }
+.lsy_tab span { line-height: 15px; }
+.lsy_tab.lsy_tabOn { color: #00b51d; font-weight: 700; }
+
+/* ---------- 作者信息条 ---------- */
+.lsy_authorBar {
+  margin: 20px 16px 0;
+  background: #f2f3f5;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}

@@ -1,0 +1,110 @@
+<!--
+  作者：刘思媛
+  建立时间：2026-12-08
+  使用大模型：Kimi-K3
+  功能名称：豆瓣书影音后台管理页（数据看板/内容/评论/用户管理）
+-->
+<!--
+  姓名：刘思媛 | 学号：24002120422 |
+  时间：2026-12-08 | 大模型：Kimi-K3
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豆瓣书影音 · 后台管理（刘思媛 24002120422）</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="lsy_admin">
+
+  <!-- ===== 侧边栏 ===== -->
+  <aside class="lsy_sidebar" id="lsy_sidebar">
+    <div class="lsy_brand">
+      <span class="lsy_logo">豆</span>
+      <span class="lsy_brandText">书影音后台</span>
+    </div>
+    <nav class="lsy_menu">
+      <a class="lsy_menuItem lsy_menuOn" data-view="dashboard"><span class="lsy_menuIcon">📊</span><span class="lsy_menuText">数据看板</span></a>
+      <a class="lsy_menuItem" data-view="content"><span class="lsy_menuIcon">📚</span><span class="lsy_menuText">内容管理</span></a>
+      <a class="lsy_menuItem" data-view="comment"><span class="lsy_menuIcon">💬</span><span class="lsy_menuText">评论审核</span></a>
+      <a class="lsy_menuItem" data-view="user"><span class="lsy_menuIcon">👤</span><span class="lsy_menuText">用户管理</span></a>
+      <a class="lsy_menuItem" href="douban.html"><span class="lsy_menuIcon">📱</span><span class="lsy_menuText">返回前台</span></a>
+    </nav>
+    <div class="lsy_sidebarFoot">管理员：admin</div>
+    <button class="lsy_collapseBtn" id="lsy_collapseBtn" aria-expanded="true">◀</button>
+  </aside>
+
+  <!-- ===== 主区域 ===== -->
+  <main class="lsy_main">
+
+    <!-- 顶栏 -->
+    <header class="lsy_topbar">
+      <h1 class="lsy_pageTitle" id="lsy_pageTitle">数据看板</h1>
+      <span class="lsy_adminTag">刘思媛 24002120422</span>
+    </header>
+
+    <!-- 视图1：数据看板 -->
+    <section class="lsy_view lsy_viewOn" id="lsy_view_dashboard">
+      <div class="lsy_statGrid" id="lsy_statGrid">
+        <!-- JS 渲染统计卡片 -->
+      </div>
+      <div class="lsy_panelBox">
+        <h2 class="lsy_boxTitle">近期内容动态</h2>
+        <div class="lsy_activityList" id="lsy_activityList">
+          <p class="lsy_loading">数据加载中…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图2：内容管理 -->
+    <section class="lsy_view" id="lsy_view_content">
+      <div class="lsy_toolbar">
+        <input type="text" class="lsy_searchInput" id="lsy_contentSearch" placeholder="搜索内容标题…">
+        <button class="lsy_btn lsy_btnPrimary" id="lsy_contentAdd">＋ 新增内容</button>
+      </div>
+      <table class="lsy_table">
+        <thead>
+          <tr><th>ID</th><th>标题</th><th>类型</th><th>评分</th><th>状态</th><th>发布日期</th><th>操作</th></tr>
+        </thead>
+        <tbody id="lsy_contentTbody">
+          <tr><td colspan="7" class="lsy_loading">数据加载中…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 视图3：评论审核 -->
+    <section class="lsy_view" id="lsy_view_comment">
+      <div class="lsy_toolbar">
+        <span class="lsy_tip">待审核评论将优先置顶显示</span>
+      </div>
+      <table class="lsy_table">
+        <thead>
+          <tr><th>ID</th><th>用户</th><th>评论内容</th><th>时间</th><th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody id="lsy_commentTbody">
+          <tr><td colspan="6" class="lsy_loading">数据加载中…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 视图4：用户管理 -->
+    <section class="lsy_view" id="lsy_view_user">
+      <table class="lsy_table">
+        <thead>
+          <tr><th>ID</th><th>昵称</th><th>手机号</th><th>地区</th><th>等级</th><th>注册时间</th><th>操作</th></tr>
+        </thead>
+        <tbody id="lsy_userTbody">
+          <tr><td colspan="7" class="lsy_loading">数据加载中…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
