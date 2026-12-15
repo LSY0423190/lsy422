@@ -1,0 +1,17 @@
+# 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-15 | 大模型：Claude
+
+# 依赖
+node_modules/
+
+# 环境变量（数据库凭据/API密钥）
+.env
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+*.log
+
+# Trae 临时文件
+.trae-html-share-packages/
+.vscode/
+.idea/
