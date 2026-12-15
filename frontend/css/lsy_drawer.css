@@ -1,0 +1,176 @@
+/*
+ * 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude
+ * 作用：豆瓣左上角汉堡按钮触发的侧边栏抽屉（按截图还原）
+ */
+
+/* ===== 顶部栏（含汉堡按钮） ===== */
+.lsy-topbar2 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 8px;
+}
+.lsy-hamburger {
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px;
+}
+.lsy-hamburger i {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: #333;
+  border-radius: 2px;
+}
+.lsy-topIcons { display: flex; gap: 18px; }
+.lsy-topIcons svg { width: 24px; height: 24px; }
+
+/* ===== 遮罩 ===== */
+.lsy-drawerMask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease;
+  z-index: 9998;
+}
+.lsy-drawerMaskOn { opacity: 1; visibility: visible; }
+
+/* ===== 侧边栏抽屉 ===== */
+.lsy-drawer {
+  position: fixed;
+  top: 0;
+  left: calc(50% - 195px);
+  width: 280px;
+  max-width: 80%;
+  background: #f7f7f7;
+  z-index: 9999;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform .3s ease, visibility 0s .3s;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 16px;
+  height: 100vh;
+  overflow: hidden;
+}
+.lsy-drawerOn {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform .3s ease;
+}
+
+.lsy-drawerClose {
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  align-self: flex-start;
+}
+.lsy-drawerClose svg { width: 100%; height: 100%; }
+
+/* 用户信息区 */
+.lsy-drawerUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 4px;
+}
+.lsy-drawerAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ddd;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.lsy-drawerAvatar img { width: 100%; height: 100%; object-fit: cover; }
+.lsy-drawerName {
+  font-size: 17px;
+  font-weight: 600;
+  color: #222;
+  font-family: "Kaiti","STKaiti","KaiTi",serif;
+}
+.lsy-drawerBag {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #666;
+}
+.lsy-drawerBag .lsy-bean { color: #00b51d; font-weight: 700; }
+
+/* 菜单列表 */
+.lsy-drawerMenu {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+}
+.lsy-drawerItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 2px;
+  cursor: pointer;
+}
+.lsy-drawerItem svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.lsy-drawerItem span.lsy-itemText {
+  font-size: 15px;
+  color: #333;
+  font-family: "Kaiti","STKaiti","KaiTi",serif;
+}
+.lsy-drawerItem span.lsy-itemHint {
+  margin-left: auto;
+  font-size: 12px;
+  color: #bbb;
+}
+.lsy-drawerDivider {
+  height: 1px;
+  background: #e5e5e5;
+  margin: 6px 0;
+}
+
+/* 底部宫格 */
+.lsy-drawerGrid {
+  margin-top: 12px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 6px;
+}
+.lsy-gridCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.lsy-gridCell svg { width: 22px; height: 22px; }
+.lsy-gridCell span { font-size: 12px; color: #666; }
+
+.lsy-drawerFooter {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+}
+.lsy-drawerFooter b { color: #333; }
