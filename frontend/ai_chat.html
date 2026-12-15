@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<!--
+  姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-10 | 大模型：Claude
+  作用：AI 智能客服「豆小」对话页——复用悬浮窗布局，占满整个页面
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<script>
+/* 双击文件打开时自动跳转到服务器地址 */
+if (location.protocol === 'file:') {
+  var _fn = location.pathname.split('/').pop();
+  location.replace('http://localhost:8422/' + _fn);
+}
+</script>
+  <title>豆小 · AI 客服（刘思媛 24002120422）</title>
+  <link rel="stylesheet" href="css/mine.css" />
+  <link rel="stylesheet" href="css/lsy_chat.css" />
+</head>
+<body>
+  <div class="lsy_phone lsy_chatPage">
+
+    <!-- 顶栏（复用悬浮窗样式） -->
+    <header class="lsy_chatHead">
+      <h3>豆小 · AI 客服</h3>
+      <button id="lsy-chatClose" aria-label="返回">×</button>
+    </header>
+
+    <!-- FAQ 标签栏（上下排列） -->
+    <div class="lsy_chatFaqBar">
+      <button class="lsy_chatFaqChip" data-q="如何修改昵称？">如何修改昵称？</button>
+      <button class="lsy_chatFaqChip" data-q="忘记密码怎么办？">忘记密码怎么办？</button>
+      <button class="lsy_chatFaqChip" data-q="怎么绑定手机号？">怎么绑定手机号？</button>
+      <button class="lsy_chatFaqChip" data-q="如何删除我的评论？">如何删除我的评论？</button>
+      <button class="lsy_chatFaqChip" data-q="怎么开通豆瓣时间？">怎么开通豆瓣时间？</button>
+      <button class="lsy_chatFaqChip" data-q="如何注销账号？">如何注销账号？</button>
+      <button class="lsy_chatFaqChip" data-q="怎么查看我的订单？">怎么查看我的订单？</button>
+      <button class="lsy_chatFaqChip" data-q="如何举报不良内容？">如何举报不良内容？</button>
+      <button class="lsy_chatFaqChip" data-q="怎么修改收货地址？">怎么修改收货地址？</button>
+      <button class="lsy_chatFaqChip" data-q="如何取消豆瓣时间订阅？">如何取消豆瓣时间订阅？</button>
+    </div>
+
+    <!-- 消息区（由 JS 追加） -->
+    <main class="lsy_chatBody" id="lsy-chat-body">
+      <div class="lsy_chatMsg lsy-bot">你好，我是豆小～ 可以点上面的常见问题，或直接输入。</div>
+    </main>
+
+    <!-- 底部输入栏（复用悬浮窗样式） -->
+    <footer class="lsy_chatInput">
+      <input type="text" id="lsy-input" placeholder="请输入问题…" autocomplete="off" />
+      <button id="lsy-sendBtn" aria-label="发送">➤</button>
+    </footer>
+
+  </div>
+
+  <script>
+    /* 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-10 | 大模型：Claude */
+    const lsy_apiBase = 'http://127.0.0.1:8422/api';
+    const lsyBody = document.getElementById('lsy-chat-body');
+    const lsyInput = document.getElementById('lsy-input');
+    const lsySendBtn = document.getElementById('lsy-sendBtn');
+    const lsyHistory = [];
+
+    document.getElementById('lsy-chatClose').addEventListener('click', () => history.back());
+
+    function lsy_addMsg(text, who) {
+      const div = document.createElement('div');
+      div.className = 'lsy_chatMsg ' + (who === 'user' ? 'lsy-user' : 'lsy-bot');
+      div.textContent = text;
+      lsyBody.appendChild(div);
+      lsyBody.scrollTop = lsyBody.scrollHeight;
+      return div;
+    }
+
+    async function lsy_send() {
+      const text = lsyInput.value.trim();
+      if (!text) return;
+      lsyInput.value = '';
+      lsy_addMsg(text, 'user');
+      const typing = lsy_addMsg('豆小正在输入…', 'bot');
+      typing.classList.add('lsy-typing');
+
+      try {
+        const resp = await fetch(`${lsy_apiBase}/ai/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history: lsyHistory })
+        });
+        const json = await resp.json();
+        console.log('AI 客服响应：', json);
+        typing.remove();
+        if (json.code === 0) {
+          lsy_addMsg(json.data.reply, 'bot');
+          lsyHistory.push({ role: 'user', content: text });
+          lsyHistory.push({ role: 'assistant', content: json.data.reply });
+        } else {
+          lsy_addMsg('出错了：' + json.msg, 'bot');
+        }
+      } catch (err) {
+        console.error('AI 客服请求失败：', err);
+        typing.remove();
+        lsy_addMsg('后端服务未启动或网络异常', 'bot');
+      }
+    }
+
+    lsySendBtn.addEventListener('click', lsy_send);
+    lsyInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') lsy_send(); });
+
+    // FAQ 标签：点击即发送
+    document.querySelectorAll('.lsy_chatFaqChip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        lsyInput.value = chip.dataset.q;
+        lsy_send();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<!--
+  姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude
+  作用：豆瓣「欢迎登录/注册」页（新手机号自动注册），按豆瓣 App 截图 1:1 还原
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<script>
+/* 双击文件打开时自动跳转到服务器地址 */
+if (location.protocol === 'file:') {
+  var _fn = location.pathname.split('/').pop();
+  location.replace('http://localhost:8422/' + _fn);
+}
+</script>
+  <title>欢迎登录豆瓣 · 刘思媛 24002120422</title>
+  <link rel="stylesheet" href="./css/mine.css" />
+  <link rel="stylesheet" href="./css/lsy_register.css" />
+  <!-- lsy_floating.css 已按需求移除（登录页不展示 AI 悬浮球） -->
+</head>
+<body>
+  <div class="lsy-phone">
+
+    <!-- 左上角关闭按钮 -->
+    <button class="lsy-close" id="lsy-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19" stroke="#333" stroke-width="2" stroke-linecap="round"/><line x1="19" y1="5" x2="5" y2="19" stroke="#333" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <!-- 大标题 -->
+    <h1 class="lsy-title">欢迎登录豆瓣:)</h1>
+
+    <!-- 协议勾选行 -->
+    <div class="lsy-agreement">
+      <span class="lsy-checkbox lsy-checkboxOn" id="lsy-agreeCheck">
+        <svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <p class="lsy-agreementText">
+        新手机号将自动注册，已详读并同意
+        <a href="javascript:void(0)" class="lsy-link">豆瓣使用协议、个人信息保护政策</a>
+      </p>
+    </div>
+
+    <!-- 主按钮组 -->
+    <div class="lsy-actions">
+      <button class="lsy-btn lsy-btnWechat" id="lsy-wechatBtn">
+        <svg viewBox="0 0 24 24" class="lsy-wechatIcon">
+          <path d="M9.2 4C5.8 4 3 6.4 3 9.5c0 1.8 1 3.4 2.6 4.4l-.7 2.1 2.4-1.2c.6.2 1.2.3 1.9.3h.4a4.6 4.6 0 0 1-.2-1.3c0-2.9 2.8-5.2 6.2-5.2h.3C15.4 5.9 12.6 4 9.2 4zM7.3 8.2a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm4 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zM21 13.6c0-2.5-2.3-4.5-5.2-4.5s-5.2 2-5.2 4.5 2.3 4.5 5.2 4.5c.5 0 1-.1 1.5-.2l2 1-.5-1.7A4.3 4.3 0 0 0 21 13.6zm-7-.6a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm3.8 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z" fill="#fff"/>
+        </svg>
+        微信登录
+      </button>
+
+      <button class="lsy-btn lsy-btnAccount" id="lsy-accountBtn">账号密码登录</button>
+
+      <a href="javascript:void(0)" class="lsy-phoneLink" id="lsy-phoneLink">手机号登录</a>
+    </div>
+
+    <!-- 其他登录方式 -->
+    <div class="lsy-otherWays">
+      <div class="lsy-divider"><span>其他登录方式</span></div>
+      <button class="lsy-weibo" id="lsy-weiboBtn" aria-label="微博登录">
+        <svg viewBox="0 0 24 24">
+          <path d="M10.4 19.6c-3.6.4-6.7-1.3-6.9-3.8-.2-2.5 2.5-4.8 6.1-5.2 3.6-.4 6.7 1.3 6.9 3.8.2 2.5-2.5 4.8-6.1 5.2zm3.3-4.4c-.3-.9-1.3-1.4-2.2-1.2-.2.1-.4.1-.5.4 0 .2.1.4.3.5.6.2.9.7.8 1.2-.1.3-.3.5-.5.7-.2.2-.2.4-.1.6.1.3.4.4.6.4.9.1 1.8-.5 2-1.4.1-.4 0-.9-.4-1.2zm1.6-2.2c-.2-.1-.4-.2-.3-.5.3-1.1 0-2.1-.8-2.9-.8-.8-1.9-1.1-3-.9-.3 0-.5-.1-.6-.4 0-.3.1-.5.4-.6 1.4-.3 2.9.1 3.9 1.1 1 1 1.3 2.6 1 4 0 .3-.3.4-.6.2zm2.3-1.4c-.4-1.9-1.9-3.4-3.8-3.9-.3-.1-.4-.3-.4-.6.1-.3.3-.4.6-.4 2.3.5 4.1 2.2 4.6 4.6.1.3 0 .6-.3.7-.3.1-.6 0-.7-.4zM7.6 13.2c-1.1.2-1.9 1.1-1.7 2.1.2 1 1.2 1.6 2.3 1.4 1.1-.2 1.9-1.1 1.7-2.1-.2-1-1.2-1.6-2.3-1.4z" fill="#e6162d"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 隐藏表单：账号密码登录 / 手机号登录（弹层） -->
+    <div class="lsy-mask" id="lsy-mask">
+      <div class="lsy-panel">
+        <h2 class="lsy-panelTitle" id="lsy-panelTitle">账号密码登录</h2>
+        <input type="text" class="lsy-input" id="lsy-username" placeholder="用户名 / 手机号" autocomplete="username" />
+        <input type="password" class="lsy-input" id="lsy-password" placeholder="密码" autocomplete="current-password" />
+        <p class="lsy-error" id="lsy-errorText"></p>
+        <button class="lsy-btn lsy-btnWechat lsy-full" id="lsy-submitBtn">登 录</button>
+        <button class="lsy-panelClose" id="lsy-panelClose">取消</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 底部 Tabbar 已按需求移除（登录页不展示底部导航） -->
+
+  <script src="./js/lsy_register.js"></script>
+  <!-- AI 客服悬浮球已按需求移除（不再加载 lsy_floating.js） -->
+</body>
+</html>
