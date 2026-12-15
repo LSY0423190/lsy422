@@ -1,0 +1,162 @@
+/*
+ * 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude
+ * 作用：搜索发现页样式——按豆瓣 App 截图 1:1 还原
+ */
+
+/* 顶部搜索栏已复用首页 .lsy_topbar + .lsy_searchBox（mine.css 定义），此处不再重写 */
+
+/* 内容滚动区（.lsy_phone 已 padding-top:64px 让位 topbar，此处不重复加） */
+.lsy_searchBody {
+  padding: 0 14px 90px;
+}
+
+/* 「发现」信息流条 */
+.lsy_discoStrip {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+.lsy_discoLabel { font-size: 14px; color: #333; font-weight: 500; flex-shrink: 0; }
+.lsy_discoText { font-size: 13px; color: #666; line-height: 1.5; }
+
+/* 推荐卡片横滑 */
+.lsy_recoRow {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin-bottom: 18px;
+  padding-bottom: 4px;
+}
+.lsy_recoRow::-webkit-scrollbar { display: none; }
+.lsy_recoCard {
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  min-width: 220px;
+}
+.lsy_recoBadge {
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+.lsy_recoArrow { color: #999; }
+.lsy_recoPlain { min-width: 130px; }
+
+/* 双列榜单 */
+.lsy_rankGrid {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.lsy_rankCard {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.lsy_rankHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.lsy_rankHead svg { width: 18px; height: 18px; }
+.lsy_rankHead b { color: #333; }
+.lsy_rankTitle { font-size: 12px; color: #999; font-style: italic; }
+.lsy_rankArrow { color: #999; margin-left: auto; }
+.lsy_rankRed svg { fill: #e60026; }
+.lsy_rankPink svg { fill: #e60026; }
+
+.lsy_rankItem {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.lsy_rankItem img {
+  width: 50px;
+  height: 66px;
+  border-radius: 6px;
+  background: #eee;
+  flex: none;
+  object-fit: cover;
+}
+.lsy_rankItem b { font-size: 13px; color: #333; display: block; }
+.lsy_rankSub { font-size: 11px; color: #999; margin: 4px 0; }
+.lsy_rankStar { font-size: 11px; color: #ffb400; margin: 4px 0; }
+.lsy_rankTag {
+  display: inline-block;
+  font-size: 10px;
+  color: #666;
+  background: #f2f3f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.lsy_hotwordRow {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+.lsy_hotNum {
+  font-size: 14px;
+  font-weight: bold;
+  width: 18px;
+  flex-shrink: 0;
+}
+.lsy_hotRed { color: #e60026; }
+.lsy_hotwordRow b { font-size: 13px; color: #333; display: block; font-weight: normal; }
+.lsy_hotwordRow p { font-size: 11px; color: #999; margin: 2px 0 0; }
+
+/* 轮播指示点 */
+.lsy_dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+.lsy_dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ddd;
+}
+.lsy_dotOn { background: #333; }
+
+/* 热门话题 */
+.lsy_topicWrap { padding: 0 4px; }
+.lsy_topicTitle {
+  font-size: 16px;
+  color: #333;
+  margin: 0 0 14px;
+}
+.lsy_topicItem {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+.lsy_topicItem:last-child { border-bottom: none; }
+.lsy_topicDot { color: #999; font-size: 16px; }
+.lsy_topicText { flex: 1; font-size: 14px; color: #333; }
+.lsy_topicNew {
+  background: #fff7e6;
+  color: #fa8c16;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.lsy_topicHeat { font-size: 11px; color: #999; }

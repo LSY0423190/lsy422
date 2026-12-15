@@ -1,0 +1,133 @@
+/*
+ * 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-10 | 大模型：Claude
+ * 作用：AI 客服对话页——复用悬浮窗布局（绿顶栏 + FAQ 标签栏 + 消息区 + 输入栏），占满整个页面
+ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #f2f3f5; }
+
+.lsy_phone {
+  width: 390px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* 聊天页容器（占满整个手机区域） */
+.lsy_chatPage {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: #f0f9f2;
+}
+
+/* 顶栏（绿色，和悬浮窗一致） */
+.lsy_chatHead {
+  background: #00b51d;
+  color: #fff;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.lsy_chatHead h3 { font-size: 16px; font-weight: 600; }
+.lsy_chatHead button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* FAQ 标签栏（横向滚动胶囊） */
+.lsy_chatFaqBar {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #f0f9f2;
+  border-bottom: 1px solid #e3f0e5;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.lsy_chatFaqBar::-webkit-scrollbar { display: none; }
+.lsy_chatFaqChip {
+  flex-shrink: 0;
+  background: #fff;
+  color: #00b51d;
+  border: 1px solid #00b51d;
+  border-radius: 14px;
+  padding: 5px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s ease;
+}
+.lsy_chatFaqChip:hover { background: #00b51d; color: #fff; }
+
+/* 消息区（撑满剩余空间，底部留输入栏高度） */
+.lsy_chatBody {
+  flex: 1;
+  padding: 12px 12px 60px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f0f9f2;
+}
+
+.lsy_chatMsg {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: lsy_fadeUp .25s ease;
+}
+@keyframes lsy_fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.lsy_chatMsg.lsy-bot { background: #fff; color: #333; align-self: flex-start; border: 1px solid #eee; }
+.lsy_chatMsg.lsy-user { background: #00b51d; color: #fff; align-self: flex-end; }
+.lsy_chatMsg.lsy-typing { color: #999; font-style: italic; }
+
+/* 底部输入栏（钉在最底部） */
+.lsy_chatInput {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  border-top: 1px solid #eee;
+  background: #fff;
+  z-index: 10;
+}
+.lsy_chatInput input {
+  flex: 1;
+  height: 38px;
+  border: 1px solid #ddd;
+  border-radius: 19px;
+  padding: 0 14px;
+  font-size: 14px;
+  outline: none;
+}
+.lsy_chatInput input:focus { border-color: #00b51d; }
+.lsy_chatInput button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #00b51d;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}

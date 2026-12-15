@@ -1,0 +1,16 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "list": [
+      { "id": 1, "title": "悲惨世界", "type": "电影", "rating": 8.3, "status": "已上线", "date": "2026-12-01" },
+      { "id": 2, "title": "泥面人", "type": "电影", "rating": 7.6, "status": "已上线", "date": "2026-12-02" },
+      { "id": 3, "title": "两京十五日", "type": "电视剧", "rating": 6.6, "status": "已上线", "date": "2026-12-03" },
+      { "id": 4, "title": "我的有罪之人", "type": "电视剧", "rating": 8.4, "status": "已上线", "date": "2026-12-04" },
+      { "id": 5, "title": "日瓦戈医生", "type": "读书", "rating": 9.1, "status": "待审核", "date": "2026-12-05" },
+      { "id": 6, "title": "简筑｜聊听花絮", "type": "播客", "rating": 8.8, "status": "已上线", "date": "2026-12-06" },
+      { "id": 7, "title": "Intentions", "type": "音乐", "rating": 7.7, "status": "待审核", "date": "2026-12-07" },
+      { "id": 8, "title": "新年圆舞曲之夜", "type": "同城活动", "rating": 0, "status": "已上线", "date": "2026-12-08" }
+    ]
+  }
+}

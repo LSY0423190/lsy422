@@ -1,0 +1,181 @@
+/*
+ * 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude
+ * 作用：AI 客服悬浮球 + 悬浮聊天窗（黑色圆形，可拖拽，跨页面保持位置）
+ */
+
+/* 悬浮球本体（图二豆瓣黑圆钮样式：52px 纯黑圆形 + 白耳机图标） */
+.lsy-fab {
+  position: absolute;
+  right: 16px;
+  top: 400px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  z-index: 40;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  touch-action: none;
+  transition: transform .15s ease;
+}
+.lsy-fab:active { cursor: grabbing; transform: scale(1.08); }
+.lsy-fab svg { width: 26px; height: 26px; pointer-events: none; }
+
+/* 悬浮聊天窗（豆小对话 + 常见问题标签） */
+.lsy-fabPanel {
+  position: absolute;
+  right: 16px;
+  bottom: 90px;
+  width: 330px;
+  height: 460px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.18);
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.lsy-fabPanelOn { display: flex; }
+
+.lsy-fabPanelHead {
+  background: #00b51d;
+  color: #fff;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lsy-fabPanelHead h3 { font-size: 15px; font-weight: 600; }
+.lsy-fabPanelHead button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* 常见问题快捷标签栏（顶栏下方一排小胶囊） */
+.lsy-faqBar {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #f0f9f2;
+  border-bottom: 1px solid #e3f0e5;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.lsy-faqBar::-webkit-scrollbar { display: none; }
+.lsy-faqChip {
+  flex-shrink: 0;
+  background: #fff;
+  color: #00b51d;
+  border: 1px solid #00b51d;
+  border-radius: 14px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s ease;
+}
+.lsy-faqChip:hover { background: #00b51d; color: #fff; }
+
+/* 欢迎卡片（顶栏下方） */
+.lsy-fabWelcome {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  background: #f7f8fa;
+  border-bottom: 1px solid #eee;
+  flex-shrink: 0;
+}
+.lsy-fabWelcome img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eee;
+  flex: none;
+}
+.lsy-fabWelcome b { display: block; font-size: 14px; color: #333; }
+.lsy-fabWelcome span { font-size: 12px; color: #888; }
+
+/* FAQ 包装区（欢迎卡片下方） */
+.lsy-faqBarWrap {
+  padding: 10px 12px 6px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+.lsy-faqTitle {
+  font-size: 12px;
+  color: #888;
+  margin: 0 0 6px;
+}
+.lsy-faqBarWrap .lsy-faqBar {
+  background: #f0f9f2;
+  border-bottom: none;
+  padding: 4px 0;
+}
+
+.lsy-fabPanelBody {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f7f8fa;
+}
+.lsy-fabMsg {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.lsy-fabMsg.lsy-bot { background: #fff; color: #333; align-self: flex-start; border: 1px solid #eee; }
+.lsy-fabMsg.lsy-user { background: #00b51d; color: #fff; align-self: flex-end; }
+.lsy-fabMsg.lsy-typing { color: #999; font-style: italic; }
+
+.lsy-fabPanelInput {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  border-top: 1px solid #eee;
+  background: #fff;
+}
+.lsy-fabPanelInput input {
+  flex: 1;
+  height: 36px;
+  border: 1px solid #ddd;
+  border-radius: 18px;
+  padding: 0 12px;
+  font-size: 13px;
+  outline: none;
+}
+.lsy-fabPanelInput input:focus { border-color: #00b51d; }
+.lsy-fabPanelInput button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #00b51d;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* 窄屏适配 */
+@media (max-width: 380px) {
+  .lsy-fabPanel { width: calc(100vw - 24px); right: 12px; }
+}

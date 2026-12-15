@@ -1,0 +1,63 @@
+/*
+ * 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude
+ * 作用：首页基础样式
+ */
+.lsy-header {
+  padding: 24px;
+  background: #1f6feb;
+  color: #fff;
+}
+
+.lsy-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.lsy-subtitle {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.lsy-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.lsy-card {
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.lsy-card-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.lsy-health {
+  margin: 0;
+  font-size: 14px;
+}
+
+.lsy-link-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.lsy-link-list li {
+  margin: 6px 0;
+}
+
+.lsy-link-list a {
+  color: #1f6feb;
+  text-decoration: none;
+}
+
+.lsy-link-list a:hover {
+  text-decoration: underline;
+}
