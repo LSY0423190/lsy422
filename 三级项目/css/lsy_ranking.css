@@ -1,0 +1,452 @@
+/*
+ * 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude
+ * 作用：榜单·片单页样式——按豆瓣 App 截图 1:1 还原
+ */
+
+/* 顶部栏（按截图：返回箭头 + 居中标题 + 右侧三点） */
+.lsy_rankBack {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.lsy_rankBack svg { width: 22px; height: 22px; }
+.lsy_rankTitle {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  color: #222;
+  margin: 0;
+}
+.lsy_rankMore {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.lsy_rankMore svg { width: 22px; height: 22px; }
+
+/* Tab 行（顶部改为标题栏后，tab 下移到 64px 之后已正确，无需调整） */
+
+/* Tab 行 */
+.lsy_rankTabs {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 390px;
+  max-width: 100%;
+  background: #fff;
+  display: flex;
+  border-bottom: 1px solid #eee;
+  z-index: 49;
+}
+.lsy_rankTab {
+  flex: 1;
+  text-align: center;
+  padding: 12px 0;
+  font-size: 15px;
+  color: #999;
+  cursor: pointer;
+  position: relative;
+}
+.lsy_rankTabOn { color: #333; font-weight: 600; }
+.lsy_rankTabOn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background: #333;
+  border-radius: 2px;
+}
+
+/* Tab 面板切换 */
+.lsy_rankPanel { display: none; padding: 14px; }
+.lsy_rankPanelOn { display: block; padding: 45px 14px 0; }
+
+/* 双列大榜单卡 */
+.lsy_rankGrid {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.lsy_rankBigCard {
+  flex: 1;
+  border-radius: 12px;
+  padding: 16px 14px;
+  min-height: 280px;
+  color: #fff;
+}
+.lsy_cardBgDark {
+  background:
+    linear-gradient(135deg, rgba(40,30,30,.85), rgba(20,15,15,.9)),
+    url('../img/lsy-movie-witness.jpg') center/cover no-repeat;
+}
+.lsy_cardBgBlur {
+  background:
+    linear-gradient(135deg, rgba(50,45,55,.85), rgba(30,25,40,.9)),
+    url('../img/lsy-movie-miserables.jpg') center/cover no-repeat;
+}
+.lsy_cardBgTeal {
+  background:
+    linear-gradient(135deg, rgba(40,80,80,.85), rgba(30,60,60,.9)),
+    url('../img/lsy-movie-clay.jpg') center/cover no-repeat;
+}
+.lsy_cardBgOlive {
+  background:
+    linear-gradient(135deg, rgba(60,60,30,.85), rgba(40,40,20,.9)),
+    url('../img/lsy-movie-editor.jpg') center/cover no-repeat;
+}
+.lsy_cardBgBrown {
+  background:
+    linear-gradient(135deg, rgba(100,60,40,.85), rgba(70,40,20,.9)),
+    url('../img/lsy-banner-hotmovie.jpg') center/cover no-repeat;
+}
+.lsy_rankBigCard h3 { font-size: 16px; margin: 0 0 4px; font-weight: 500; }
+.lsy_cardSub { font-size: 11px; color: rgba(255,255,255,.6); margin: 0 0 20px; }
+.lsy_rankList { list-style: none; padding: 0; margin: 0; }
+.lsy_rankList li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  padding: 6px 0;
+}
+.lsy_rankList li span { color: #ffb400; font-weight: bold; }
+.lsy_rankList li em { font-style: normal; color: #ffb400; font-size: 11px; margin-left: 4px; }
+.lsy_upArrow { margin-left: auto; color: #fff; font-style: normal; }
+
+/* 区块标题 */
+.lsy_blockTitle { font-size: 18px; color: #333; margin: 24px 0 12px; }
+
+/* 年份行 */
+.lsy_yearRow {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+.lsy_yearRow::-webkit-scrollbar { display: none; }
+.lsy_yearRow span {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  color: #666;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+.lsy_yearRow span.lsy_yearOn {
+  background: #e8f5e9;
+  color: #00b51d;
+  font-weight: 600;
+}
+
+/* 年度卡片 */
+.lsy_yearCardRow {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+.lsy_yearCardRow::-webkit-scrollbar { display: none; }
+.lsy_yearCard {
+  flex-shrink: 0;
+  width: 130px;
+  height: 100px;
+  border-radius: 10px;
+  padding: 12px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.lsy_yearCard p { font-size: 11px; opacity: .8; margin: 0; }
+.lsy_yearCard b { font-size: 15px; margin-top: 4px; }
+.lsy_yearGreen {
+  background:
+    linear-gradient(135deg, rgba(60,80,60,.85), rgba(40,60,40,.9)),
+    url('../img/lsy-tv-twojin.jpg') center/cover no-repeat;
+}
+.lsy_yearDark {
+  background:
+    linear-gradient(135deg, rgba(60,60,60,.85), rgba(40,40,40,.9)),
+    url('../img/lsy-book-zhivago.jpg') center/cover no-repeat;
+}
+.lsy_yearBrown {
+  background:
+    linear-gradient(135deg, rgba(140,80,40,.85), rgba(90,50,20,.9)),
+    url('../img/lsy-city-concert.jpg') center/cover no-repeat;
+}
+.lsy_yearBlue {
+  background:
+    linear-gradient(135deg, rgba(60,90,110,.85), rgba(40,70,90,.9)),
+    url('../img/lsy-tv-life.jpg') center/cover no-repeat;
+}
+.lsy_yearGray {
+  background:
+    linear-gradient(135deg, rgba(100,100,100,.85), rgba(70,70,70,.9)),
+    url('../img/lsy-tv-sin.jpg') center/cover no-repeat;
+}
+
+/* 类型网格 */
+.lsy_typeGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lsy_typeCard {
+  width: calc(50% - 5px);
+  border-radius: 12px;
+  padding: 16px 14px;
+  color: #fff;
+  min-height: 200px;
+}
+.lsy_typeTag { font-size: 12px; opacity: .8; margin: 0 0 6px; }
+.lsy_typeCard b { font-size: 20px; display: block; margin-bottom: 14px; }
+.lsy_typeCard ol { list-style: none; padding: 0; margin: 0; }
+.lsy_typeCard ol li { font-size: 12px; padding: 3px 0; opacity: .9; }
+
+/* 影视片单筛选行（外层包裹滚动区 + 固定右侧下拉按钮） */
+.lsy_clipFilterWrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.lsy_clipFilterRow {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+.lsy_clipFilterRow::-webkit-scrollbar { display: none; }
+.lsy_clipFilterRow button {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 16px;
+  border: none;
+  background: #f5f5f5;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  outline: none;
+}
+.lsy_clipFilterRow button.lsy_clipFilterOn {
+  background: #e8f5e9;
+  color: #00b51d;
+  font-weight: 600;
+}
+.lsy_clipDropBtn {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer;
+  outline: none;
+}
+.lsy_clipDropBtn svg { width: 18px; height: 18px; }
+
+/* 片单标题行 */
+.lsy_clipHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #333;
+}
+.lsy_clipMore { font-size: 12px; color: #999; }
+
+/* 片单网格 */
+.lsy_clipGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.lsy_clipCard {
+  width: calc(50% - 6px);
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  padding-bottom: 12px;
+}
+.lsy_clipCover {
+  height: 150px;
+  margin: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px;
+  color: #fff;
+}
+.lsy_clipBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #fff;
+  color: #333;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lsy_clipTag { font-size: 12px; opacity: .9; }
+.lsy_clipCover b { font-size: 16px; margin-top: 4px; }
+.lsy_clipCover1 {
+  background:
+    url('../img/lsy-movie-witness.jpg') center/cover no-repeat;
+}
+.lsy_clipCover2 {
+  background:
+    url('../img/lsy-tv-twojin.jpg') center/cover no-repeat;
+}
+.lsy_clipCover3 {
+  background:
+    url('../img/lsy-book-zhivago.jpg') center/cover no-repeat;
+}
+.lsy_clipCover4 {
+  background:
+    url('../img/lsy-tv-life.jpg') center/cover no-repeat;
+}
+.lsy_clipCover5 {
+  background:
+    url('../img/lsy-tv-sin.jpg') center/cover no-repeat;
+}
+.lsy_clipCover6 {
+  background:
+    url('../img/lsy-city-concert.jpg') center/cover no-repeat;
+}
+/* 半透明深色块（第4/5/6张卡片用） */
+.lsy_clipOverlay {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(0,0,0,.45);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+}
+.lsy_clipOverlay p { font-size: 12px; opacity: .9; margin: 0; }
+.lsy_clipOverlay b { font-size: 17px; margin-top: 2px; }
+.lsy_clipCard h4 { font-size: 15px; margin: 12px 12px 4px; color: #333; line-height: 1.4; font-weight: 600; }
+.lsy_clipMeta { font-size: 12px; color: #999; margin: 0 12px; }
+
+/* ===== 影视片单：形式切换行（电影 / 电视剧） ===== */
+.lsy_clipFormRow {
+  display: flex;
+  gap: 12px;
+  padding: 10px 16px 4px;
+  transition: opacity .2s;
+}
+.lsy_clipFormRow.lsy_formRowHidden {
+  display: none;
+}
+.lsy_clipFormRow button {
+  min-width: 90px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #f3f3f3;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+  outline: none;
+}
+.lsy_clipFormRow button.lsy_clipFormOn {
+  background: #e8f9e8;
+  color: #00b51d;
+  font-weight: 600;
+}
+
+.lsy_clipCaret { font-size: 10px; margin-left: 2px; }
+
+/* ===== 高级筛选浮层（从手机底部滑出） ===== */
+.lsy_clipMask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s;
+  z-index: 9997;
+}
+.lsy_clipMask.lsy_clipMaskOn { opacity: 1; visibility: visible; pointer-events: auto; }
+.lsy_clipSheet {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  padding: 16px 20px 0;
+  display: none;
+  transform: translateY(100%);
+  transition: transform .28s ease;
+  z-index: 9998;
+  max-height: 70%;
+  overflow-y: auto;
+}
+.lsy_clipSheet.lsy_clipSheetOn {
+  display: block;
+  transform: translateY(0);
+}
+.lsy_sheetGroupTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+  margin: 14px 0 12px;
+}
+.lsy_sheetChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lsy_sheetChip {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #f3f3f3;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+}
+.lsy_sheetChip.lsy_sheetChipOn {
+  background: #e8f9e8;
+  color: #00b51d;
+  font-weight: 600;
+}
+.lsy_sheetFooter {
+  display: flex;
+  margin-top: 16px;
+  border-top: 1px solid #eee;
+}
+.lsy_sheetFooter button {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+}
+.lsy_sheetFooter button:first-child { color: #555; border-right: 1px solid #eee; }
+.lsy_sheetFooter button:last-child { color: #00b51d; font-weight: 600; }

@@ -1,0 +1,13 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "list": [
+      { "id": 1, "name": "豆友298243790", "phone": "138****2431", "region": "北京", "joined": "2026-01-15", "level": "Lv.5" },
+      { "id": 2, "name": "裸辞群众", "phone": "159****8820", "region": "上海", "joined": "2026-02-20", "level": "Lv.3" },
+      { "id": 3, "name": "Wasian", "phone": "186****0913", "region": "广州", "joined": "2026-03-08", "level": "Lv.4" },
+      { "id": 4, "name": "Leo", "phone": "137****5521", "region": "深圳", "joined": "2026-04-19", "level": "Lv.2" },
+      { "id": 5, "name": "泥巴烂了", "phone": "150****7788", "region": "成都", "joined": "2026-05-30", "level": "Lv.1" }
+    ]
+  }
+}

@@ -1,0 +1,524 @@
+﻿<!--
+  姓名：【刘思媛】 | 学号：【24002120422】 |
+  时间：2026-12-10 | 大模型：Claude
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<script>
+/* 双击文件打开时自动跳转到服务器地址 */
+if (location.protocol === 'file:') {
+  var _fn = location.pathname.split('/').pop();
+  location.replace('http://localhost:8422/' + _fn);
+}
+</script>
+<title>书影音 · 豆瓣（刘思媛 24002120422）</title>
+<link rel="stylesheet" href="css/mine.css">
+<link rel="stylesheet" href="css/douban.css">
+<link rel="stylesheet" href="css/lsy_drawer.css">
+<link rel="stylesheet" href="css/lsy_floating.css">
+</head>
+<body>
+
+<div class="lsy_phone">
+
+  <section class="lsy_page lsy_pageOn" id="lsy_page_douban">
+
+    <header class="lsy_topbar">
+      <span class="lsy_hamburger"><i></i><i></i><i></i></span>
+      <div class="lsy_search" onclick="location.href='search.html'">
+        <span class="lsy_searchIcon">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#999" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="lsy_searchText">张震岳po文被指低…</span>
+      </div>
+      <span class="lsy_topIcon lsy_headphone">
+        <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="#00b51d" stroke-width="2"/><rect x="2.5" y="13.5" width="4" height="6" rx="1.5" fill="#00b51d"/><rect x="17.5" y="13.5" width="4" height="6" rx="1.5" fill="#00b51d"/></svg>
+      </span>
+      <span class="lsy_topIcon lsy_mail">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="#00b51d" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#00b51d" stroke-width="2"/></svg>
+      </span>
+    </header>
+
+    <nav class="lsy_channels">
+      <span class="lsy_channel lsy_active" data-panel="movie">电影</span>
+      <span class="lsy_channel" data-panel="tv">电视</span>
+      <span class="lsy_channel" data-panel="book">读书</span>
+      <span class="lsy_channel" data-panel="podcast">播客</span>
+      <span class="lsy_channel" data-panel="music">音乐</span>
+      <span class="lsy_channel" data-panel="city">同城</span>
+    </nav>
+
+    <!-- 频道面板1：电影 -->
+    <section class="lsy_panel lsy_active" id="lsy_panel_movie">
+      <div class="lsy_quickGrid">
+        <div class="lsy_quick">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><circle cx="18" cy="18" r="11" fill="none" stroke="#333" stroke-width="2.5"/><path d="M14.5 13.5v9l8-4.5z" fill="#e5484d"/><line x1="26.5" y1="26.5" x2="33" y2="33" stroke="#333" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <p>找电影</p>
+        </div>
+        <div class="lsy_quick lsy-rankingQuick" style="cursor:pointer;" onclick="location.href='ranking.html'">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><path d="M6 32h28" stroke="#333" stroke-width="2.5"/><rect x="9" y="20" width="6" height="12" rx="1" fill="#333"/><rect x="17" y="14" width="6" height="18" rx="1" fill="#333"/><rect x="25" y="9" width="6" height="23" rx="1" fill="#333"/><path d="M20 4l2 3.5h-4z" fill="#ffb400"/></svg>
+          </div>
+          <p>豆瓣榜单</p>
+        </div>
+        <div class="lsy_quick">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="#333" stroke-width="2.5"/><path d="M20 11v9l6.5 4" fill="#3aa856" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <p>即将上映</p>
+        </div>
+        <div class="lsy_quick">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><rect x="6" y="10" width="28" height="22" rx="2" fill="none" stroke="#333" stroke-width="2.5"/><line x1="6" y1="16" x2="34" y2="16" stroke="#333" stroke-width="2.5"/><line x1="11" y1="21" x2="20" y2="21" stroke="#333" stroke-width="2"/><line x1="11" y1="26" x2="17" y2="26" stroke="#333" stroke-width="2"/></svg>
+          </div>
+          <p>豆瓣片单</p>
+        </div>
+      </div>
+
+      <div class="lsy_sectionHead">
+        <span class="lsy_sectionTab lsy_active">影院热映</span>
+        <span class="lsy_sectionTab">豆瓣热门</span>
+        <span class="lsy_all">全部 78 ›</span>
+      </div>
+
+      <div class="lsy_cardRow">
+        <div class="lsy_movieCard">
+          <div class="lsy_cover"><img src="img/lsy-movie-miserables.jpg" alt="悲惨世界"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_cardName">悲惨世界</p>
+          <p class="lsy_stars">★★★★☆ <em>8.3</em></p>
+        </div>
+        <div class="lsy_movieCard">
+          <div class="lsy_cover"><img src="img/lsy-movie-clay.jpg" alt="泥面人"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_cardName">泥面人</p>
+          <p class="lsy_stars">★★★★☆ <em>7.6</em></p>
+        </div>
+        <div class="lsy_movieCard">
+          <div class="lsy_cover"><img src="img/lsy-movie-witness.jpg" alt="目击者约瑟芬"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_cardName">目击者约瑟芬</p>
+          <p class="lsy_stars">★★★★☆ <em>8.3</em></p>
+        </div>
+        <div class="lsy_movieCard">
+          <div class="lsy_cover"><img src="img/lsy-movie-editor.jpg" alt="编个说法"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_cardName">编个说法</p>
+          <p class="lsy_stars">★★★☆☆ <em>7.2</em></p>
+        </div>
+      </div>
+
+      <div class="lsy_dualCards">
+        <div class="lsy_dualCard">
+          <h3>国内即将上映 ›</h3>
+          <p>近期有3部<br>热门电影</p>
+          <div class="lsy_thumb"><img src="img/lsy-movie-clay.jpg" alt="预告"></div>
+        </div>
+        <div class="lsy_dualCard">
+          <h3>全球值得期待 ›</h3>
+          <p>近期有6部<br>热门电影</p>
+          <div class="lsy_thumb"><img src="img/lsy-movie-witness.jpg" alt="预告"></div>
+        </div>
+      </div>
+
+      <div class="lsy_banner lsy_bannerBlue" onclick="location.href='ranking.html'">
+        <span>豆瓣榜单</span>
+        <h2>🔥 实时热门电影</h2>
+      </div>
+    </section>
+
+    <!-- 频道面板2：电视 -->
+    <section class="lsy_panel" id="lsy_panel_tv">
+      <div class="lsy_quickGrid">
+        <div class="lsy_quick">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><circle cx="18" cy="18" r="11" fill="none" stroke="#333" stroke-width="2.5"/><path d="M14.5 13.5v9l8-4.5z" fill="#e5484d"/><line x1="26.5" y1="26.5" x2="33" y2="33" stroke="#333" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <p>找电视</p>
+        </div>
+        <div class="lsy_quick lsy-rankingQuick" style="cursor:pointer;" onclick="location.href='ranking.html'">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><path d="M6 32h28" stroke="#333" stroke-width="2.5"/><rect x="9" y="20" width="6" height="12" rx="1" fill="#333"/><rect x="17" y="14" width="6" height="18" rx="1" fill="#333"/><rect x="25" y="9" width="6" height="23" rx="1" fill="#333"/><path d="M20 4l2 3.5h-4z" fill="#ffb400"/></svg>
+          </div>
+          <p>豆瓣榜单</p>
+        </div>
+        <div class="lsy_quick">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="#333" stroke-width="2.5"/><path d="M20 11v9l6.5 4" fill="#3aa856" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <p>即将播出</p>
+        </div>
+        <div class="lsy_quick">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><rect x="7" y="8" width="26" height="26" rx="2" fill="none" stroke="#333" stroke-width="2.5"/><path d="M13 16l5 5 9-9" fill="none" stroke="#3aa856" stroke-width="2.5"/></svg>
+          </div>
+          <p>播出时间表</p>
+        </div>
+      </div>
+
+      <div class="lsy_sectionHead">
+        <span class="lsy_sectionTab lsy_active">热播新剧</span>
+        <span class="lsy_sectionTab">热播综艺</span>
+        <span class="lsy_all">全部 208 ›</span>
+      </div>
+
+      <div class="lsy_chips">
+        <span class="lsy_chip lsy_chipOn">综合</span>
+        <span class="lsy_chip">国产剧</span>
+        <span class="lsy_chip">欧美剧</span>
+        <span class="lsy_chip">日剧</span>
+        <span class="lsy_chip">韩剧</span>
+        <span class="lsy_chip">动画</span>
+      </div>
+
+      <div class="lsy_cardRow">
+        <div class="lsy_movieCard">
+          <div class="lsy_cover"><img src="img/lsy-tv-life.jpg" alt="此刻的生活"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_cardName">▷ 此刻的生活</p>
+          <p class="lsy_noScore">暂无评分</p>
+        </div>
+        <div class="lsy_movieCard">
+          <div class="lsy_cover"><img src="img/lsy-tv-twojin.jpg" alt="两京十五日"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_cardName">▷ 两京十五日</p>
+          <p class="lsy_stars">★★★★☆ <em>6.6</em></p>
+        </div>
+        <div class="lsy_movieCard">
+          <div class="lsy_cover"><img src="img/lsy-tv-sin.jpg" alt="我的有罪之人"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_cardName">我的有罪之人</p>
+          <p class="lsy_stars">★★★★☆ <em>8.4</em></p>
+        </div>
+        <div class="lsy_movieCard">
+          <div class="lsy_cover"><img src="img/lsy-tv-game.jpg" alt="好好玩"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_cardName">好好玩</p>
+          <p class="lsy_noScore">暂无评分</p>
+        </div>
+      </div>
+
+      <div class="lsy_dualCard lsy_wideCard">
+        <h3>即将播出 ›</h3>
+        <p>近期有5部<br>热门新剧</p>
+        <div class="lsy_thumb"><img src="img/lsy-tv-sin.jpg" alt="即将播出"></div>
+      </div>
+
+      <div class="lsy_banner lsy_bannerCyan" onclick="location.href='ranking.html'">
+        <span>豆瓣榜单</span>
+        <h2>实时热门剧集</h2>
+      </div>
+    </section>
+
+    <!-- 频道面板3：读书 -->
+    <section class="lsy_panel" id="lsy_panel_book">
+      <div class="lsy_quickGrid">
+        <div class="lsy_quick">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><circle cx="18" cy="18" r="11" fill="none" stroke="#333" stroke-width="2.5"/><path d="M14.5 13.5v9l8-4.5z" fill="#3aa856"/><line x1="26.5" y1="26.5" x2="33" y2="33" stroke="#333" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <p>找图书</p>
+        </div>
+        <div class="lsy_quick lsy-rankingQuick" style="cursor:pointer;" onclick="location.href='ranking.html'">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><path d="M6 32h28" stroke="#333" stroke-width="2.5"/><rect x="9" y="20" width="6" height="12" rx="1" fill="#333"/><rect x="17" y="14" width="6" height="18" rx="1" fill="#333"/><rect x="25" y="9" width="6" height="23" rx="1" fill="#333"/><path d="M20 4l2 3.5h-4z" fill="#ffb400"/></svg>
+          </div>
+          <p>豆瓣榜单</p>
+        </div>
+        <div class="lsy_quick">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><rect x="9" y="7" width="22" height="28" rx="2" fill="none" stroke="#333" stroke-width="2.5"/><rect x="13" y="12" width="14" height="10" rx="1" fill="#ffb400"/></svg>
+          </div>
+          <p>读书活动</p>
+        </div>
+        <div class="lsy_quick">
+          <div class="lsy_quickIcon">
+            <svg viewBox="0 0 40 40"><rect x="6" y="10" width="28" height="22" rx="2" fill="none" stroke="#333" stroke-width="2.5"/><line x1="6" y1="16" x2="34" y2="16" stroke="#333" stroke-width="2.5"/><path d="M11 22h9M11 27h6" stroke="#3aa856" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <p>豆瓣书单</p>
+        </div>
+      </div>
+
+      <div class="lsy_sectionHead">
+        <span class="lsy_sectionTitle">新书速递</span>
+        <span class="lsy_all">全部 302 ›</span>
+      </div>
+
+      <div class="lsy_chips">
+        <span class="lsy_chip lsy_chipOn">全部</span>
+        <span class="lsy_chip">文学</span>
+        <span class="lsy_chip">小说</span>
+        <span class="lsy_chip">历史文化</span>
+        <span class="lsy_chip">社会纪实</span>
+        <span class="lsy_chip">科学新知</span>
+      </div>
+
+      <div class="lsy_bookRow">
+        <div class="lsy_bookCard">
+          <div class="lsy_bookCover"><img src="img/lsy-book-zhivago.jpg" alt="日瓦戈医生"></div>
+          <div class="lsy_bookInfo">
+            <h3>日瓦戈医生</h3>
+            <p class="lsy_bookMeta">1653人想读 / [苏] 鲍里…</p>
+            <div class="lsy_bookTags"><span>文学</span><span>苏联</span></div>
+            <p class="lsy_bookDesc">帕斯捷尔纳克的唯一长篇小说，小说以1905年革命至…</p>
+          </div>
+        </div>
+        <div class="lsy_bookCard">
+          <div class="lsy_bookCover"><img src="img/lsy-book-zhivago.jpg" alt="我本芬芳"></div>
+          <div class="lsy_bookInfo">
+            <h3>我本芬芳</h3>
+            <p class="lsy_bookMeta">907人想读 / 杨本芬</p>
+            <div class="lsy_bookTags"><span>文学</span><span>女性</span></div>
+            <p class="lsy_bookDesc">继《秋园》《浮木》后，八旬奶奶讲述六十年的婚姻…</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lsy_sectionTitle lsy_mt" style="cursor:pointer;" onclick="location.href='ranking.html'">豆瓣榜单</div>
+      <div class="lsy_posterBanner" style="cursor:pointer;" onclick="location.href='ranking.html'">
+        <img src="img/lsy-banner-hotmovie.jpg" alt="每月热门图书榜">
+        <div class="lsy_posterMask">
+          <span class="lsy_posterTag">豆瓣榜单</span>
+          <h2>每月热门图书榜</h2>
+          <p class="lsy_rank"><i>1</i> 落在我身上的雨　★★★★★ <em>9.1</em></p>
+          <p class="lsy_rank"><i>2</i> 空地</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 频道面板4：播客 -->
+    <section class="lsy_panel" id="lsy_panel_podcast">
+      <div class="lsy_sectionTitle">今日播客推荐</div>
+
+      <div class="lsy_podcastRow">
+        <div class="lsy_podcastCard">
+          <div class="lsy_podcastCover lsy_coverBeige">
+            <img src="img/lsy-podcast-jianzhu.jpg" alt="简筑">
+          </div>
+          <p class="lsy_podcastName">简筑｜聊听花絮</p>
+          <p class="lsy_podcastEp">番外篇：隧道起火，我们该怎么逃？</p>
+          <p class="lsy_podcastTime">37分钟</p>
+          <div class="lsy_podcastBar">
+            <span class="lsy_plusList">+≡</span>
+            <span class="lsy_playBtn">▶</span>
+          </div>
+        </div>
+        <div class="lsy_podcastCard">
+          <div class="lsy_podcastCover lsy_coverDark">
+            <img src="img/lsy-podcast-hardcore.jpg" alt="硬核电台">
+          </div>
+          <p class="lsy_podcastName">硬核说</p>
+          <p class="lsy_podcastEp">走进神曲时代之：土味与乡音才是今世主旋律</p>
+          <p class="lsy_podcastTime">1小时44分钟</p>
+          <div class="lsy_podcastBar">
+            <span class="lsy_plusList">+≡</span>
+            <span class="lsy_playBtn">▶</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lsy_podcastAd">
+        <div class="lsy_podcastAdText">
+          <p><b>豆瓣播客</b>　本周热点播客</p>
+          <h3>真人秀正在成为当下最重要的社会文本吗？</h3>
+        </div>
+        <span class="lsy_adPlay">▶ 立即播放</span>
+      </div>
+
+      <div class="lsy_banner lsy_bannerGray">
+        <span class="lsy_bannerOrange">豆瓣榜单</span>
+        <span class="lsy_bannerRight">每周一更新</span>
+        <h2>本周热门单集Top10 ›</h2>
+      </div>
+    </section>
+
+    <!-- 频道面板5：音乐 -->
+    <section class="lsy_panel" id="lsy_panel_music">
+      <div class="lsy_sectionHead">
+        <span class="lsy_sectionTitle">热门单曲榜</span>
+        <span class="lsy_all">全部 30 ›</span>
+      </div>
+
+      <div class="lsy_albumGrid">
+        <div class="lsy_album">
+          <div class="lsy_cover"><img src="img/lsy-music-intentions.jpg" alt="Intentions"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_albumName">Intentions</p>
+          <p class="lsy_albumArtist">宇多田光</p>
+          <p class="lsy_stars">★★★★☆ <em>7.7</em></p>
+        </div>
+        <div class="lsy_album">
+          <div class="lsy_cover"><img src="img/lsy-music-calico.jpg" alt="Calico Christmas"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_albumName">Calico Christmas</p>
+          <p class="lsy_albumArtist">Lana Del Rey</p>
+          <p class="lsy_noScore">暂无评分</p>
+        </div>
+        <div class="lsy_album">
+          <div class="lsy_cover"><img src="img/lsy-music-hongkong.jpg" alt="Hong Kong"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_albumName">Hong Kong</p>
+          <p class="lsy_albumArtist">The Weeknd</p>
+          <p class="lsy_stars">★★★★☆ <em>7.4</em></p>
+        </div>
+        <div class="lsy_album">
+          <div class="lsy_cover"><img src="img/lsy-music-intentions.jpg" alt="DEPENDS"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_albumName">DEPENDS</p>
+          <p class="lsy_albumArtist">XG</p>
+          <p class="lsy_stars">★★★★☆ <em>7.9</em></p>
+        </div>
+        <div class="lsy_album">
+          <div class="lsy_cover"><img src="img/lsy-music-calico.jpg" alt="慌啥子嘛"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_albumName">慌啥子嘛</p>
+          <p class="lsy_albumArtist">赵本山</p>
+          <p class="lsy_noScore">暂无评分</p>
+        </div>
+        <div class="lsy_album">
+          <div class="lsy_cover"><img src="img/lsy-music-hongkong.jpg" alt="NA-sty"><span class="lsy_fav">♡+</span></div>
+          <p class="lsy_albumName">NA-sty</p>
+          <p class="lsy_albumArtist">NAYEON</p>
+          <p class="lsy_stars">★★★☆☆ <em>6.2</em></p>
+        </div>
+      </div>
+
+      <div class="lsy_sectionHead lsy_mt">
+        <span class="lsy_sectionTitle">新碟榜</span>
+        <span class="lsy_all">全部 26 ›</span>
+      </div>
+      <div class="lsy_subTabs">
+        <span class="lsy_subTab lsy_subOn">华语</span>
+        <span class="lsy_subTab">欧美</span>
+        <span class="lsy_subTab">日韩</span>
+      </div>
+      <div class="lsy_albumGrid">
+        <div class="lsy_album">
+          <div class="lsy_cover"><img src="img/lsy-music-calico.jpg" alt="新碟1"><span class="lsy_fav">♡+</span></div>
+        </div>
+        <div class="lsy_album">
+          <div class="lsy_cover"><img src="img/lsy-music-intentions.jpg" alt="新碟2"><span class="lsy_fav">♡+</span></div>
+        </div>
+        <div class="lsy_album">
+          <div class="lsy_cover"><img src="img/lsy-music-hongkong.jpg" alt="新碟3"><span class="lsy_fav">♡+</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 频道面板6：同城 -->
+    <section class="lsy_panel" id="lsy_panel_city">
+      <div class="lsy_cityBar">
+        <p>当前城市：<b>北京</b> ›</p>
+        <p>类型 时间 地点 ›</p>
+      </div>
+
+      <div class="lsy_sectionHead">
+        <span class="lsy_sectionTitle">热门活动</span>
+        <span class="lsy_all">全部 11 ›</span>
+      </div>
+
+      <div class="lsy_cityRow">
+        <div class="lsy_cityCard">
+          <div class="lsy_cover"><img src="img/lsy-city-waltz.jpg" alt="新年圆舞曲"></div>
+          <p class="lsy_cityName">1月1日·新年圆舞曲之夜—2027室…</p>
+          <p class="lsy_cityDate">2027-01-01</p>
+        </div>
+        <div class="lsy_cityCard">
+          <div class="lsy_cover"><img src="img/lsy-city-concert.jpg" alt="恒哈图"></div>
+          <p class="lsy_cityName">北京站-恒哈图乐队2026-2027巡…</p>
+          <p class="lsy_cityDate">2027-01-03</p>
+        </div>
+        <div class="lsy_cityCard">
+          <div class="lsy_cover"><img src="img/lsy-city-xr.jpg" alt="情定爱琴海"></div>
+          <p class="lsy_cityName">《情定爱琴海》—XR沉浸式探索…</p>
+          <p class="lsy_cityDate">2025-12-29</p>
+        </div>
+      </div>
+
+      <div class="lsy_sectionHead lsy_mt">
+        <span class="lsy_sectionTitle">猫眼售票</span>
+        <span class="lsy_all">全部 99+ ›</span>
+      </div>
+      <div class="lsy_cityRow">
+        <div class="lsy_cityCard">
+          <div class="lsy_cover"><img src="img/lsy-city-waltz.jpg" alt="乌龙笑探"></div>
+          <p class="lsy_cityName">北京夺命连环局沉浸式爆笑喜剧…</p>
+          <p class="lsy_cityDate">2026-12-20</p>
+        </div>
+        <div class="lsy_cityCard">
+          <div class="lsy_cover"><img src="img/lsy-city-concert.jpg" alt="脱口秀"></div>
+          <p class="lsy_cityName">大笑喜剧三里屯脱口秀｜天天…</p>
+          <p class="lsy_cityDate">2026-12-28</p>
+        </div>
+        <div class="lsy_cityCard">
+          <div class="lsy_cover"><img src="img/lsy-city-xr.jpg" alt="李常超"></div>
+          <p class="lsy_cityName">李常超非同寻常2.0演唱会-北京</p>
+          <p class="lsy_cityDate">2027-01-14</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="lsy_bottomSpace"></div>
+  </section>
+
+  <!-- 底部 Tabbar（书影音高亮） -->
+  <nav class="lsy_tabbar">
+    <a class="lsy_tabItem" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" fill="none" stroke="#999" stroke-width="1.8"/></svg>
+      <span>首页</span>
+    </a>
+    <a class="lsy_tabItem lsy_tabOn" href="javascript:void(0)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="16" rx="2" fill="none" stroke="#00b51d" stroke-width="1.6"/><path d="M6.5 11l1.4 2.8 3.1.4-2.2 2.2.5 3.1-2.8-1.5-2.8 1.5.5-3.1-2.2-2.2 3.1-.4z" fill="none" stroke="#00b51d" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 6h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-1" fill="none" stroke="#00b51d" stroke-width="1.6"/></svg>
+      <span>书影音</span>
+    </a>
+    <a class="lsy_tabItem" href="groups.html">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#999" stroke-width="1.6"/><path d="M12 6v3M12 15v3M6 12h3M15 12h3M7.8 7.8l2.1 2.1M14.1 14.1l2.1 2.1M16.2 7.8l-2.1 2.1M9.9 14.1l-2.1 2.1" stroke="#999" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>小组</span>
+    </a>
+    <a class="lsy_tabItem" href="market.html">
+      <svg viewBox="0 0 24 24"><path d="M3 10l1.5-4.5A1.5 1.5 0 0 1 5.9 4h12.2a1.5 1.5 0 0 1 1.4 1.5L21 10" fill="none" stroke="#999" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 10c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3" fill="none" stroke="#999" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 12.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.5" fill="none" stroke="#999" stroke-width="1.6"/><line x1="9" y1="16" x2="15" y2="16" stroke="#999" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>市集</span>
+    </a>
+    <a class="lsy_tabItem" href="mine.html">
+      <span class="lsy_meCircle" style="padding:2px;width:30px;height:30px">
+        <img src="img/lsy-avatar-cat.jpg" style="width:100%;height:100%;border-radius:50%;object-fit:cover" alt="我">
+      </span>
+      <span>我</span>
+    </a>
+  </nav>
+
+  <!-- 侧边栏抽屉 -->
+  <div class="lsy-drawerMask" id="lsy-drawerMask"></div>
+  <aside class="lsy-drawer" id="lsy-drawer">
+    <button class="lsy-drawerClose" id="lsy-drawerClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19" stroke="#333" stroke-width="2" stroke-linecap="round"/><line x1="19" y1="5" x2="5" y2="19" stroke="#333" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="lsy-drawerUser">
+      <div class="lsy-drawerAvatar"><img src="images/lsy_avatar.svg" alt="头像" onerror="this.style.display='none'"></div>
+      <div>
+        <div class="lsy-drawerName" id="lsy-drawerName">豆友298610192</div>
+        <span class="lsy-drawerBag">我的背包 <span class="lsy-bean">🫘 0</span> ›</span>
+      </div>
+    </div>
+    <nav class="lsy-drawerMenu">
+      <div class="lsy-drawerItem"><svg viewBox="0 0 24 24"><path d="M6 4h12v4l-3 4v8H9v-8L6 8z" fill="none" stroke="#888" stroke-width="1.6"/></svg><span class="lsy-itemText">草稿箱</span></div>
+      <div class="lsy-drawerItem"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="#888" stroke-width="1.6"/></svg><span class="lsy-itemText">我的收藏 / 豆列</span><span class="lsy-itemHint">我的豆列在这里</span></div>
+      <div class="lsy-drawerItem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#888" stroke-width="1.6"/><line x1="12" y1="8" x2="12" y2="16" stroke="#888" stroke-width="1.6"/><line x1="8" y1="12" x2="16" y2="12" stroke="#888" stroke-width="1.6"/></svg><span class="lsy-itemText">我的关注</span></div>
+      <div class="lsy-drawerItem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#888" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="#888" stroke-width="1.6"/></svg><span class="lsy-itemText">浏览历史</span></div>
+      <div class="lsy-drawerItem"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z" fill="none" stroke="#888" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="#888" stroke-width="1.6"/></svg><span class="lsy-itemText">我的签到足迹</span></div>
+      <div class="lsy-drawerDivider"></div>
+      <div class="lsy-drawerItem"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v4l-2 3h18l-2-3v-4a7 7 0 0 0-7-7z" fill="none" stroke="#888" stroke-width="1.6"/></svg><span class="lsy-itemText">未成年人模式</span></div>
+      <div class="lsy-drawerItem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="#888" stroke-width="1.6"/><path d="M19 12a7 7 0 1 1-3-5.7" fill="none" stroke="#888" stroke-width="1.6"/></svg><span class="lsy-itemText">设置</span></div>
+      <div class="lsy-drawerItem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#888" stroke-width="1.6"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8" fill="none" stroke="#888" stroke-width="1.6"/><circle cx="12" cy="17" r="1" fill="#888"/></svg><span class="lsy-itemText">帮助与反馈</span></div>
+      <div class="lsy-drawerItem"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12h-6v-7h-4v7z" fill="none" stroke="#888" stroke-width="1.6"/></svg><span class="lsy-itemText">社区管理中心</span></div>
+    </nav>
+    <div class="lsy-drawerGrid">
+      <div class="lsy-gridCell"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="#888" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" font-size="11" fill="#888">¥</text></svg><span>订单</span></div>
+      <div class="lsy-gridCell"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H7" fill="none" stroke="#888" stroke-width="1.6"/><circle cx="9" cy="20" r="1.5" fill="#888"/><circle cx="17" cy="20" r="1.5" fill="#888"/></svg><span>购物车</span></div>
+      <div class="lsy-gridCell"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="#888" stroke-width="1.6"/><circle cx="16" cy="12.5" r="1.6" fill="none" stroke="#888" stroke-width="1.6"/></svg><span>钱包</span></div>
+      <div class="lsy-gridCell"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#888" stroke-width="1.6"/></svg><span>豆瓣时间</span></div>
+      <div class="lsy-gridCell"><svg viewBox="0 0 24 24"><path d="M4 7c4-3 12-3 16 0-4 3-12 3-16 0z" fill="none" stroke="#888" stroke-width="1.6"/></svg><span>豆瓣阅读书架</span></div>
+      <div class="lsy-gridCell"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#888" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" font-size="10" fill="#888">领</text></svg><span>每日福利</span></div>
+    </div>
+    <div class="lsy-drawerFooter"><b>豆</b> 豆瓣 · 证照信息 ›</div>
+  </aside>
+
+</div>
+
+<script src="js/douban.js"></script>
+<script src="js/lsy_drawer.js"></script>
+<script src="js/lsy_floating.js"></script>
+</body>
+</html>

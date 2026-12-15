@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<!--
+  姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude
+  作用：豆瓣「榜单·片单」页——3 个 tab（电影榜单/电视榜单/影视片单）按截图 1:1 还原
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<script>
+/* 双击文件打开时自动跳转到服务器地址 */
+if (location.protocol === 'file:') {
+  var _fn = location.pathname.split('/').pop();
+  location.replace('http://localhost:8422/' + _fn);
+}
+</script>
+  <title>榜单·片单（刘思媛 24002120422）</title>
+  <link rel="stylesheet" href="css/douban.css" />
+  <link rel="stylesheet" href="css/mine.css" />
+  <link rel="stylesheet" href="css/lsy_ranking.css" />
+</head>
+<body>
+  <div class="lsy_phone" style="padding-bottom:16px">
+
+    <!-- 顶部栏（按截图：返回箭头 + 居中标题「榜单·片单」+ 右侧三点） -->
+    <header class="lsy_topbar">
+      <span class="lsy_rankBack" id="lsy-rankBack">
+        <svg viewBox="0 0 24 24"><polyline points="14 5 7 12 14 19" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h1 class="lsy_rankTitle">榜单·片单</h1>
+      <span class="lsy_rankMore">
+        <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="#333"/><circle cx="12" cy="12" r="1.8" fill="#333"/><circle cx="19" cy="12" r="1.8" fill="#333"/></svg>
+      </span>
+    </header>
+
+    <!-- Tab 行 -->
+    <nav class="lsy_rankTabs">
+      <a class="lsy_rankTab lsy_rankTabOn" data-tab="movie" href="javascript:void(0)">电影榜单</a>
+      <a class="lsy_rankTab" data-tab="tv" href="javascript:void(0)">电视榜单</a>
+      <a class="lsy_rankTab" data-tab="clip" href="javascript:void(0)">影视片单</a>
+    </nav>
+
+    <!-- 电影榜单 Tab -->
+    <section class="lsy_rankPanel lsy_rankPanelOn" id="lsy-panel-movie">
+      <!-- 双列榜单卡 -->
+      <div class="lsy_rankGrid">
+        <div class="lsy_rankBigCard lsy_cardBgDark">
+          <h3>一周口碑电影榜</h3>
+          <p class="lsy_cardSub">豆瓣榜单</p>
+          <ol class="lsy_rankList">
+            <li><span>1</span> 一切如你所见 <em>8.5分</em><i class="lsy_upArrow">↑</i></li>
+            <li><span>2</span> 峡湾 <em>8.0分</em><i class="lsy_upArrow">↑</i></li>
+            <li><span>3</span> 故土 <em>7.6分</em><i class="lsy_upArrow">↑</i></li>
+          </ol>
+        </div>
+        <div class="lsy_rankBigCard lsy_cardBgBlur">
+          <h3>实时热门电影</h3>
+          <p class="lsy_cardSub">豆瓣榜单</p>
+          <ol class="lsy_rankList">
+            <li><span>1</span> 流浪地球3(上) <em>暂无评分</em></li>
+            <li><span>2</span> 悲惨世界 <em>8.3分</em></li>
+            <li><span>3</span> 泥面人 <em>7.6分</em></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 年度电影榜单 -->
+      <h2 class="lsy_blockTitle">年度电影榜单</h2>
+      <div class="lsy_yearRow">
+        <span class="lsy_yearOn">2025</span>
+        <span>2024</span><span>2023</span><span>2022</span><span>2021</span><span>2020</span>
+      </div>
+      <div class="lsy_yearCardRow">
+        <div class="lsy_yearCard lsy_yearGreen">
+          <p>2025年度榜</p><b>华语电影</b>
+        </div>
+        <div class="lsy_yearCard lsy_yearDark">
+          <p>2025年度榜</p><b>外语电影</b>
+        </div>
+        <div class="lsy_yearCard lsy_yearBrown">
+          <p>2025年度榜</p><b>冷门佳片</b>
+        </div>
+      </div>
+
+      <!-- 电影类型榜单 -->
+      <h2 class="lsy_blockTitle">电影类型榜单</h2>
+      <div class="lsy_yearRow">
+        <span class="lsy_yearOn">全部</span>
+        <span>近期热门</span><span>高分经典</span><span>冷门佳作</span><span>地区佳作</span>
+      </div>
+      <div class="lsy_typeGrid">
+        <div class="lsy_typeCard lsy_cardBgDark">
+          <p class="lsy_typeTag">高分经典</p><b>喜剧片</b>
+          <ol>
+            <li>1 三傻大闹宝莱坞</li>
+            <li>2 大话西游之月光宝盒</li>
+            <li>3 两杆大烟枪</li>
+          </ol>
+        </div>
+        <div class="lsy_typeCard lsy_cardBgTeal">
+          <p class="lsy_typeTag">近期热门</p><b>喜剧片</b>
+          <ol>
+            <li>1 抓娃娃</li>
+            <li>2 刺猬</li>
+            <li>3 死侍与金刚狼</li>
+          </ol>
+        </div>
+        <div class="lsy_typeCard lsy_cardBgOlive">
+          <p class="lsy_typeTag">冷门佳作</p><b>喜剧片</b>
+          <ol>
+            <li>1 阴间大法师</li>
+            <li>2 小小恶信件</li>
+            <li>3 飞越长生</li>
+          </ol>
+        </div>
+        <div class="lsy_typeCard lsy_cardBgBrown">
+          <p class="lsy_typeTag">高分经典</p><b>动作片</b>
+          <ol>
+            <li>1 蝙蝠侠：黑暗骑士崛起</li>
+            <li>2 谍影重重3</li>
+            <li>3 复仇者联盟4：终局之战</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 电视榜单 Tab -->
+    <section class="lsy_rankPanel" id="lsy-panel-tv">
+      <div class="lsy_rankGrid">
+        <div class="lsy_rankBigCard lsy_cardBgDark">
+          <h3>华语口碑剧集榜</h3>
+          <p class="lsy_cardSub">豆瓣榜单</p>
+          <ol class="lsy_rankList">
+            <li><span>1</span> 伟大的长征 <em>8.8分</em></li>
+            <li><span>2</span> 今天是太阳雨 <em>7.9分</em></li>
+            <li><span>3</span> 小城良万 <em>8.1分</em></li>
+          </ol>
+        </div>
+        <div class="lsy_rankBigCard lsy_cardBgBlur">
+          <h3>全球口碑剧集榜</h3>
+          <p class="lsy_cardSub">豆瓣榜单</p>
+          <ol class="lsy_rankList">
+            <li><span>1</span> 我的有罪之人 <em>8.4分</em></li>
+            <li><span>2</span> 扯淡电影史 <em>8.5分</em></li>
+            <li><span>3</span> 幻视任务 <em>8.6分</em></li>
+          </ol>
+        </div>
+      </div>
+
+      <h2 class="lsy_blockTitle">年度电视榜单</h2>
+      <div class="lsy_yearRow">
+        <span class="lsy_yearOn">2025</span>
+        <span>2024</span><span>2023</span><span>2022</span><span>2021</span><span>2020</span>
+      </div>
+      <div class="lsy_yearCardRow">
+        <div class="lsy_yearCard lsy_yearBlue">
+          <p>2025年度榜</p><b>华语剧</b>
+        </div>
+        <div class="lsy_yearCard lsy_yearGray">
+          <p>2025年度榜</p><b>英美新剧</b>
+        </div>
+        <div class="lsy_yearCard lsy_yearDark">
+          <p>2025年度榜</p><b>英美续订剧</b>
+        </div>
+      </div>
+
+      <h2 class="lsy_blockTitle">电视地区榜单</h2>
+      <div class="lsy_yearRow">
+        <span class="lsy_yearOn">全部</span>
+        <span>高分经典</span><span>近期热门</span><span>冷门佳作</span><span>分类题材</span>
+      </div>
+      <div class="lsy_typeGrid">
+        <div class="lsy_typeCard lsy_cardBgDark">
+          <p class="lsy_typeTag">高分经典</p><b>美剧</b>
+          <ol>
+            <li>1 老友记 第一季</li>
+            <li>2 权力的游戏 第一季</li>
+          </ol>
+        </div>
+        <div class="lsy_typeCard lsy_cardBgBlur">
+          <p class="lsy_typeTag">高分经典</p><b>大陆剧</b>
+          <ol>
+            <li>1 漫长的季节</li>
+            <li>2 琅琊榜</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 影视片单 Tab -->
+    <section class="lsy_rankPanel" id="lsy-panel-clip">
+      <!-- 特色筛选行（横向滚动 + 固定右侧下拉按钮） -->
+      <div class="lsy_clipFilterWrap">
+        <div class="lsy_clipFilterRow">
+          <button class="lsy_clipFilterOn" id="lsy-clipFormBtn">电影 <span class="lsy_clipCaret">⌃</span></button>
+          <button>豆瓣片单</button>
+          <button>精选</button>
+          <button>经典</button>
+          <button>获奖</button>
+        </div>
+        <button class="lsy_clipDropBtn" id="lsy-clipOpenFilter">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <!-- 形式切换行（电影 / 电视剧，默认隐藏，点「电影⌄」展开） -->
+      <div class="lsy_clipFormRow lsy_formRowHidden" id="lsy-clipFormRow">
+        <button class="lsy_clipFormOn" data-form="电影">电影</button>
+        <button data-form="电视剧">电视剧</button>
+      </div>
+
+      <div class="lsy_clipGrid">
+        <div class="lsy_clipCard">
+          <div class="lsy_clipCover lsy_clipCover1">
+            <span class="lsy_clipBadge">豆</span>
+          </div>
+          <h4>2026年12月定档热门电影推荐</h4>
+          <p class="lsy_clipMeta">看过 0 / 40 部</p>
+        </div>
+        <div class="lsy_clipCard">
+          <div class="lsy_clipCover lsy_clipCover2">
+            <span class="lsy_clipBadge">豆</span>
+          </div>
+          <h4>第84届金球奖电影奖提名名单</h4>
+          <p class="lsy_clipMeta">看过 0 / 39 部</p>
+        </div>
+        <div class="lsy_clipCard">
+          <div class="lsy_clipCover lsy_clipCover3">
+            <span class="lsy_clipBadge">豆</span>
+          </div>
+          <h4>🏆 2025年度榜单高分电影精选</h4>
+          <p class="lsy_clipMeta">看过 0 / 18 部 · 4636 人关注</p>
+        </div>
+        <div class="lsy_clipCard">
+          <div class="lsy_clipCover lsy_clipCover4">
+            <span class="lsy_clipBadge">豆</span>
+            <div class="lsy_clipOverlay">
+              <p>2025年度榜</p>
+              <b>华语电影</b>
+            </div>
+          </div>
+          <h4>豆瓣2025评分最高华语电影</h4>
+          <p class="lsy_clipMeta">看过 0 / 8 部 · 1.0 万人关注</p>
+        </div>
+        <div class="lsy_clipCard">
+          <div class="lsy_clipCover lsy_clipCover5">
+            <span class="lsy_clipBadge">豆</span>
+            <div class="lsy_clipOverlay">
+              <p>2025年度榜</p>
+              <b>外语电影</b>
+            </div>
+          </div>
+          <h4>豆瓣2025评分最高外语电影</h4>
+          <p class="lsy_clipMeta">看过 0 / 10 部 · 9452 人关注</p>
+        </div>
+        <div class="lsy_clipCard">
+          <div class="lsy_clipCover lsy_clipCover6">
+            <span class="lsy_clipBadge">豆</span>
+            <div class="lsy_clipOverlay">
+              <p>2025年度榜</p>
+              <b>冷门佳片</b>
+            </div>
+          </div>
+          <h4>豆瓣2025冷门佳片</h4>
+          <p class="lsy_clipMeta">看过 0 / 10 部 · 9543 人关注</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 高级筛选浮层（点 ⌄ 从手机底部滑出，配轻遮罩） -->
+    <div class="lsy_clipMask" id="lsy-sheetMask"></div>
+    <div class="lsy_clipSheet" id="lsy-clipSheet">
+      <h3 class="lsy_sheetGroupTitle">特色</h3>
+      <div class="lsy_sheetChips">
+        <button class="lsy_sheetChip">豆瓣片单</button>
+        <button class="lsy_sheetChip">精选</button>
+        <button class="lsy_sheetChip">经典</button>
+        <button class="lsy_sheetChip">获奖</button>
+        <button class="lsy_sheetChip">高分</button>
+        <button class="lsy_sheetChip">榜单</button>
+        <button class="lsy_sheetChip">冷门佳片</button>
+      </div>
+
+      <h3 class="lsy_sheetGroupTitle">类型</h3>
+      <div class="lsy_sheetChips">
+        <button class="lsy_sheetChip">喜剧</button>
+        <button class="lsy_sheetChip">爱情</button>
+        <button class="lsy_sheetChip">科幻</button>
+        <button class="lsy_sheetChip">动画</button>
+        <button class="lsy_sheetChip">恐怖</button>
+        <button class="lsy_sheetChip">犯罪</button>
+        <button class="lsy_sheetChip">纪录片</button>
+        <button class="lsy_sheetChip">女性</button>
+        <button class="lsy_sheetChip">治愈</button>
+        <button class="lsy_sheetChip">美食</button>
+        <button class="lsy_sheetChip">青春</button>
+        <button class="lsy_sheetChip">音乐</button>
+        <button class="lsy_sheetChip">艺术</button>
+        <button class="lsy_sheetChip">旅行</button>
+      </div>
+
+      <div class="lsy_sheetFooter">
+        <button id="lsy-clipCancel">取消</button>
+        <button id="lsy-clipConfirm">确定</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude */
+    // 返回
+    document.getElementById('lsy-rankBack').addEventListener('click', () => location.href = 'douban.html');
+    // Tab 切换
+    document.querySelectorAll('.lsy_rankTab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.lsy_rankTab').forEach(t => t.classList.remove('lsy_rankTabOn'));
+        tab.classList.add('lsy_rankTabOn');
+        document.querySelectorAll('.lsy_rankPanel').forEach(p => p.classList.remove('lsy_rankPanelOn'));
+        document.getElementById('lsy-panel-' + tab.dataset.tab).classList.add('lsy_rankPanelOn');
+      });
+    });
+
+    // ===== 面板1：形式行（电影⌄ toggle，内联展开，无遮罩） =====
+    const lsy_formBtn = document.getElementById('lsy-clipFormBtn');
+    const lsy_formRow = document.getElementById('lsy-clipFormRow');
+    const lsy_isFormOpen = () => !lsy_formRow.classList.contains('lsy_formRowHidden');
+    const lsy_openForm = () => {
+      lsy_formRow.classList.remove('lsy_formRowHidden');
+      lsy_formBtn.querySelector('.lsy_clipCaret').textContent = '⌃';
+    };
+    const lsy_closeForm = () => {
+      lsy_formRow.classList.add('lsy_formRowHidden');
+      lsy_formBtn.querySelector('.lsy_clipCaret').textContent = '⌄';
+    };
+    lsy_formBtn.addEventListener('click', () => {
+      if (lsy_isFormOpen()) lsy_closeForm();
+      else lsy_openForm();
+    });
+    // 形式行内点选：切换电影/电视剧
+    document.querySelectorAll('.lsy_clipFormRow button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lsy_clipFormRow button').forEach(b => b.classList.remove('lsy_clipFormOn'));
+        btn.classList.add('lsy_clipFormOn');
+        // 更新「电影⌄」按钮文字（保留箭头 span）
+        lsy_formBtn.childNodes[0].textContent = btn.dataset.form + ' ';
+      });
+    });
+
+    // ===== 面板2：高级筛选浮层（⌄ toggle，从底部滑出） =====
+    const lsy_clipSheet = document.getElementById('lsy-clipSheet');
+    const lsy_sheetMask = document.getElementById('lsy-sheetMask');
+    const lsy_openBtn = document.getElementById('lsy-clipOpenFilter');
+    const lsy_isSheetOpen = () => lsy_clipSheet.classList.contains('lsy_clipSheetOn');
+    const lsy_openSheet = () => {
+      // 打开底部浮层前，先收起形式行面板，避免两个面板同时显示
+      lsy_closeForm();
+      lsy_sheetMask.classList.add('lsy_clipMaskOn');
+      lsy_clipSheet.classList.add('lsy_clipSheetOn');
+    };
+    const lsy_closeSheet = () => {
+      lsy_sheetMask.classList.remove('lsy_clipMaskOn');
+      lsy_clipSheet.classList.remove('lsy_clipSheetOn');
+    };
+    lsy_openBtn.addEventListener('click', () => {
+      if (lsy_isSheetOpen()) lsy_closeSheet();
+      else lsy_openSheet();
+    });
+    lsy_sheetMask.addEventListener('click', lsy_closeSheet);
+    document.getElementById('lsy-clipCancel').addEventListener('click', lsy_closeSheet);
+    document.getElementById('lsy-clipConfirm').addEventListener('click', () => {
+      // 收集每组选中的 chip
+      const lsy_picked = [];
+      document.querySelectorAll('.lsy_sheetChips').forEach(group => {
+        const on = group.querySelector('.lsy_sheetChipOn');
+        if (on) lsy_picked.push(on.textContent);
+      });
+      lsy_closeSheet();
+      console.log('已选筛选：', lsy_picked.length ? lsy_picked.join(' / ') : '（无）');
+    });
+    // 每组 chip 单选（再点一次已选中的 chip 可取消）
+    document.querySelectorAll('.lsy_sheetChips').forEach(group => {
+      group.querySelectorAll('.lsy_sheetChip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const isOn = chip.classList.contains('lsy_sheetChipOn');
+          group.querySelectorAll('.lsy_sheetChip').forEach(c => c.classList.remove('lsy_sheetChipOn'));
+          if (!isOn) chip.classList.add('lsy_sheetChipOn');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

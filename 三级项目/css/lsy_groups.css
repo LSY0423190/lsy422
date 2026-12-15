@@ -1,0 +1,84 @@
+/*
+ * 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude
+ * 作用：小组页面样式——按豆瓣 App 截图 1:1 还原
+ */
+
+/* 内容滚动区（.lsy_phone 已 padding-top:64px 让位 topbar，补 16px 呼吸间距） */
+.lsy_groupsBody {
+  padding: 16px 16px 90px;
+}
+
+/* 区块标题 */
+.lsy_groupSection { margin-top: 0; }
+.lsy_groupSection + .lsy_groupSection { margin-top: 20px; }
+.lsy_groupHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+.lsy_groupHead h2 { font-size: 18px; color: #333; margin: 0; }
+.lsy_groupMore { font-size: 13px; color: #999; cursor: pointer; }
+
+/* 空状态 */
+.lsy_emptyState {
+  text-align: center;
+  padding: 20px 0 20px;
+}
+.lsy_emptyDoor { width: 60px; height: 60px; opacity: .5; }
+.lsy_emptyState p { font-size: 14px; color: #bbb; margin-top: 8px; }
+
+/* 小组卡片 */
+.lsy_groupCard {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.lsy_groupLast { margin-bottom: 0; }
+
+.lsy_groupMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lsy_groupAvatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  background: #eee;
+  flex: none;
+  object-fit: cover;
+}
+.lsy_groupInfo { flex: 1; }
+.lsy_groupInfo b { font-size: 15px; color: #333; display: block; }
+.lsy_groupSub { font-size: 12px; color: #999; margin: 4px 0 0; }
+.lsy_joinBtn {
+  background: #e8f5e9;
+  color: #00b51d;
+  border: none;
+  border-radius: 16px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* 帖子预览 */
+.lsy_groupPosts {
+  margin-top: 12px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.lsy_postRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+}
+.lsy_postTag { font-size: 11px; flex-shrink: 0; min-width: 36px; }
+.lsy_tagRed { color: #e60026; }
+.lsy_tagYellow { color: #fa8c16; }
+.lsy_postText { font-size: 13px; color: #555; }

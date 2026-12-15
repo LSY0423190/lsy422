@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude
+  作用：三级项目前端入口页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三级项目 - 首页</title>
+  <link rel="stylesheet" href="./css/lsy_main.css" />
+  <link rel="stylesheet" href="./css/lsy_drawer.css" />
+</head>
+<body>
+
+  <!-- 顶部栏：左侧汉堡按钮（点击滑出侧边栏），右侧消息/邮件图标 -->
+  <header class="lsy-topbar2">
+    <button class="lsy-hamburger" id="lsy-hamburger" aria-label="菜单">
+      <i></i><i></i><i></i>
+    </button>
+    <div class="lsy-topIcons">
+      <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="#00b51d" stroke-width="2"/><rect x="2.5" y="13.5" width="4" height="6" rx="1.5" fill="#00b51d"/><rect x="17.5" y="13.5" width="4" height="6" rx="1.5" fill="#00b51d"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="#00b51d" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#00b51d" stroke-width="2"/></svg>
+    </div>
+  </header>
+
+  <header class="lsy-header">
+    <h1 class="lsy-title">三级项目</h1>
+    <p class="lsy-subtitle">前端：原生 HTML / CSS / JavaScript ｜ 后端：Express ｜ 端口：8422</p>
+  </header>
+
+  <main class="lsy-main">
+    <section class="lsy-card">
+      <h2 class="lsy-card-title">服务状态</h2>
+      <p id="lsy-health-text" class="lsy-health">检测中……</p>
+    </section>
+
+    <section class="lsy-card">
+      <h2 class="lsy-card-title">功能入口</h2>
+      <ul class="lsy-link-list" id="lsy-link-list">
+        <!-- 新建页面后在此追加超链接入口（文件名含 detail 的除外） -->
+        <li><a href="./register.html">欢迎登录 / 注册页（豆瓣）</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 遮罩层 -->
+  <div class="lsy-drawerMask" id="lsy-drawerMask"></div>
+
+  <!-- 侧边栏抽屉（按豆瓣截图还原） -->
+  <aside class="lsy-drawer" id="lsy-drawer">
+    <button class="lsy-drawerClose" id="lsy-drawerClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19" stroke="#333" stroke-width="2" stroke-linecap="round"/><line x1="19" y1="5" x2="5" y2="19" stroke="#333" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <!-- 用户信息 -->
+    <div class="lsy-drawerUser">
+      <div class="lsy-drawerAvatar">
+        <img src="./images/lsy_avatar.svg" alt="头像" onerror="this.style.display='none'" />
+      </div>
+      <div>
+        <div class="lsy-drawerName" id="lsy-drawerName">豆友298610192</div>
+        <span class="lsy-drawerBag">我的背包 <span class="lsy-bean">🫘 0</span> ›</span>
+      </div>
+    </div>
+
+    <!-- 菜单 -->
+    <nav class="lsy-drawerMenu">
+      <div class="lsy-drawerItem">
+        <svg viewBox="0 0 24 24"><path d="M6 4h12v4l-3 4v8H9v-8L6 8z" fill="none" stroke="#888" stroke-width="1.6"/></svg>
+        <span class="lsy-itemText">草稿箱</span>
+      </div>
+      <div class="lsy-drawerItem">
+        <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="#888" stroke-width="1.6"/></svg>
+        <span class="lsy-itemText">我的收藏 / 豆列</span>
+        <span class="lsy-itemHint">我的豆列在这里</span>
+      </div>
+      <div class="lsy-drawerItem">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#888" stroke-width="1.6"/><line x1="12" y1="8" x2="12" y2="16" stroke="#888" stroke-width="1.6"/><line x1="8" y1="12" x2="16" y2="12" stroke="#888" stroke-width="1.6"/></svg>
+        <span class="lsy-itemText">我的关注</span>
+      </div>
+      <div class="lsy-drawerItem">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#888" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="#888" stroke-width="1.6"/></svg>
+        <span class="lsy-itemText">浏览历史</span>
+      </div>
+      <div class="lsy-drawerItem">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z" fill="none" stroke="#888" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="#888" stroke-width="1.6"/></svg>
+        <span class="lsy-itemText">我的签到足迹</span>
+      </div>
+
+      <div class="lsy-drawerDivider"></div>
+
+      <div class="lsy-drawerItem">
+        <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v4l-2 3h18l-2-3v-4a7 7 0 0 0-7-7z" fill="none" stroke="#888" stroke-width="1.6"/></svg>
+        <span class="lsy-itemText">未成年人模式</span>
+      </div>
+      <div class="lsy-drawerItem">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="#888" stroke-width="1.6"/><path d="M19 12a7 7 0 1 1-3-5.7" fill="none" stroke="#888" stroke-width="1.6"/></svg>
+        <span class="lsy-itemText">设置</span>
+      </div>
+      <div class="lsy-drawerItem">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#888" stroke-width="1.6"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8" fill="none" stroke="#888" stroke-width="1.6"/><circle cx="12" cy="17" r="1" fill="#888"/></svg>
+        <span class="lsy-itemText">帮助与反馈</span>
+      </div>
+      <div class="lsy-drawerItem">
+        <svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12h-6v-7h-4v7z" fill="none" stroke="#888" stroke-width="1.6"/></svg>
+        <span class="lsy-itemText">社区管理中心</span>
+      </div>
+    </nav>
+
+    <!-- 底部宫格 -->
+    <div class="lsy-drawerGrid">
+      <div class="lsy-gridCell">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="#888" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" font-size="11" fill="#888">¥</text></svg>
+        <span>订单</span>
+      </div>
+      <div class="lsy-gridCell">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H7" fill="none" stroke="#888" stroke-width="1.6"/><circle cx="9" cy="20" r="1.5" fill="#888"/><circle cx="17" cy="20" r="1.5" fill="#888"/></svg>
+        <span>购物车</span>
+      </div>
+      <div class="lsy-gridCell">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="#888" stroke-width="1.6"/><circle cx="16" cy="12.5" r="1.6" fill="none" stroke="#888" stroke-width="1.6"/></svg>
+        <span>钱包</span>
+      </div>
+      <div class="lsy-gridCell">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#888" stroke-width="1.6"/><path d="M12 7v10M7 12h10" fill="none" stroke="#888" stroke-width="1.6" opacity="0"/></svg>
+        <span>豆瓣时间</span>
+      </div>
+      <div class="lsy-gridCell">
+        <svg viewBox="0 0 24 24"><path d="M4 7c4-3 12-3 16 0-4 3-12 3-16 0z" fill="none" stroke="#888" stroke-width="1.6"/></svg>
+        <span>豆瓣阅读书架</span>
+      </div>
+      <div class="lsy-gridCell">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#888" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" font-size="10" fill="#888">领</text></svg>
+        <span>每日福利</span>
+      </div>
+    </div>
+
+    <div class="lsy-drawerFooter"><b>豆</b> 豆瓣 · 证照信息 ›</div>
+  </aside>
+
+  <script src="./js/lsy_main.js"></script>
+  <script src="./js/lsy_drawer.js"></script>
+</body>
+</html>

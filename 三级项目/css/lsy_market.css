@@ -1,0 +1,428 @@
+/*
+  姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude
+  作用：市集页专属样式——入口卡片/轮播/分类/商品卡/悬浮购物车
+*/
+
+/* 内容区（.lsy_phone 已 padding-top:64px 让位 topbar，紧凑呼吸间距） */
+.lsy_marketBody {
+  padding: 6px 0 100px;
+}
+
+/* ---------- 两个入口卡片 ---------- */
+.lsy_entryRow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 0;
+}
+.lsy_entryCard {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #f0f0f0;
+  cursor: pointer;
+}
+.lsy_entryLogo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 9px;
+  line-height: 1.1;
+  flex: none;
+}
+.lsy_logoGreen { background: #00b51d; }
+.lsy_logoDark { background: #333; }
+.lsy_entryName {
+  flex: 1;
+  font-size: 16px;
+  color: #111;
+  font-weight: 600;
+}
+.lsy_entryArrow {
+  font-size: 20px;
+  color: #ccc;
+}
+
+/* ---------- 轮播 Banner（左右各外拉 6px，贴近屏幕边缘） ---------- */
+.lsy_banner {
+  margin: 0 -6px;
+}
+.lsy_bannerSlide {
+  border-radius: 12px;
+  padding: 0;
+  position: relative;
+  min-height: 100px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+.lsy_bannerOrange {
+  background: linear-gradient(135deg, #ff8c00 0%, #ffb84d 100%);
+  color: #fff;
+}
+.lsy_bannerBrand {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #fff;
+}
+.lsy_bannerTitle {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.1);
+}
+.lsy_bannerBtn {
+  display: inline-block;
+  background: #e63946;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 8px 28px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.lsy_bannerDots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.lsy_bannerDots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+}
+.lsy_bannerDots .lsy_dotOn {
+  background: #fff;
+  width: 18px;
+  border-radius: 3px;
+}
+
+/* ---------- 分类图标行（紧贴轮播图） ---------- */
+.lsy_catRow {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  padding: 0 6px;
+}
+.lsy_catItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.lsy_catIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lsy_catIcon svg { width: 52px; height: 52px; }
+.lsy_cat1 { background: #e8f5e9; }
+.lsy_cat2 { background: #fce4ec; }
+.lsy_cat3 { background: #e3f2fd; }
+.lsy_cat4 { background: #f1f8e9; }
+.lsy_cat5 { background: #fff3e0; }
+.lsy_catName {
+  font-size: 13px;
+  color: #333;
+}
+
+/* ---------- 商品大卡 ---------- */
+.lsy_productCard {
+  background: #4a6741;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.lsy_productBanner {
+  position: relative;
+  height: 200px;
+  background: linear-gradient(180deg, #c62828 0%, #8e0000 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12px;
+}
+.lsy_productTag {
+  background: #4a6741;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 0 0 12px 0;
+}
+.lsy_productBadge {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.6);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+}
+/* 年货氛围装饰 */
+.lsy_bannerDecor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lsy_couplet {
+  position: absolute;
+  top: 50px;
+  width: 22px;
+  background: #c62828;
+  color: #ffd700;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 2px;
+  border-radius: 3px;
+  line-height: 1.6;
+  writing-mode: vertical-rl;
+}
+.lsy_coupletL { left: 60px; }
+.lsy_coupletR { right: 60px; }
+.lsy_fuzi {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%) rotate(-45deg);
+  width: 44px;
+  height: 44px;
+  background: #c62828;
+  color: #ffd700;
+  font-size: 22px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.lsy_lantern {
+  position: absolute;
+  right: 30px;
+  top: 20px;
+  width: 24px;
+  height: 30px;
+  background: #e74c3c;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 0 8px rgba(231,76,60,.5);
+}
+.lsy_lantern::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 4px;
+  background: #ffd700;
+  border-radius: 2px;
+}
+.lsy_productInfo {
+  background: #fff;
+  margin: -20px 10px 0;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  position: relative;
+}
+.lsy_productThumb {
+  flex: none;
+  width: 64px;
+}
+.lsy_thumbBox {
+  width: 56px;
+  height: 56px;
+  background: #c62828;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+.lsy_thumbPromo {
+  display: block;
+  background: #ffebee;
+  color: #c62828;
+  font-size: 11px;
+  padding: 3px 6px;
+  margin-top: 6px;
+  text-align: center;
+  border-radius: 4px;
+}
+.lsy_productText {
+  flex: 1;
+  min-width: 0;
+}
+.lsy_productTitle {
+  font-size: 16px;
+  color: #111;
+  font-weight: 700;
+  margin: 0 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lsy_productDesc {
+  font-size: 13px;
+  color: #999;
+  margin: 0 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lsy_priceNow {
+  color: #e63946;
+  font-size: 18px;
+  font-weight: 700;
+}
+.lsy_priceOld {
+  color: #bbb;
+  font-size: 14px;
+  text-decoration: line-through;
+  margin-left: 6px;
+}
+
+/* ---------- 豆友都在买 ---------- */
+.lsy_friendRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 6px;
+}
+.lsy_friendTitle {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  flex: none;
+}
+.lsy_friendFeed {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.lsy_friendItem {
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.9);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lsy_friendMore {
+  color: #fff;
+  font-size: 13px;
+  flex: none;
+}
+
+/* ---------- 商品小卡网格（紧凑版） ---------- */
+.lsy_smallGrid {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+}
+.lsy_smallCard {
+  flex: 1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px;
+}
+.lsy_smallImg {
+  height: 70px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+.lsy_smallImg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- 悬浮购物车（fixed 固定在视口，限制在 390px 手机容器内） ---------- */
+.lsy_cartFab {
+  position: fixed;
+  right: max(12px, calc(50vw - 183px));
+  bottom: 110px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+.lsy_fabHidden {
+  opacity: 0 !important;
+  transform: translateY(20px) !important;
+  pointer-events: none;
+}
+.lsy_cartFab svg { width: 26px; height: 26px; }
+
+/* ---------- 右侧悬浮券（fixed 固定在视口，限制在 390px 手机容器内） ---------- */
+.lsy_couponFloat {
+  position: fixed;
+  right: max(8px, calc(50vw - 187px));
+  bottom: 200px;
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+.lsy_couponCard {
+  width: 56px;
+  padding: 8px 4px;
+  background: #e74c3c;
+  border-radius: 6px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(231,76,60,.4);
+  transform: rotate(-3deg);
+}
+.lsy_couponBack { transform: rotate(5deg); opacity: .85; }
+.lsy_couponBig {
+  display: block;
+  color: #ffd700;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.lsy_couponTip {
+  display: block;
+  color: #fff;
+  font-size: 9px;
+  margin-top: 2px;
+}
