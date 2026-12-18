@@ -127,6 +127,12 @@ if (location.protocol === 'file:') {
         <span>豆瓣榜单</span>
         <h2>🔥 实时热门电影</h2>
       </div>
+
+      <!-- 真实数据库电影列表 -->
+      <div class="lsy_sectionHead lsy_mt">
+        <span class="lsy_sectionTitle">📽 热门电影 TOP8（数据库）</span>
+      </div>
+      <div id="lsy_movieList" style="padding:0 12px 12px;"></div>
     </section>
 
     <!-- 频道面板2：电视 -->
@@ -282,6 +288,12 @@ if (location.protocol === 'file:') {
           <p class="lsy_rank"><i>2</i> 空地</p>
         </div>
       </div>
+
+      <!-- 真实数据库书籍列表 -->
+      <div class="lsy_sectionHead lsy_mt">
+        <span class="lsy_sectionTitle">📚 热门书籍 TOP8（数据库）</span>
+      </div>
+      <div id="lsy_bookList" style="padding:0 12px 12px;"></div>
     </section>
 
     <!-- 频道面板4：播客 -->
@@ -396,6 +408,12 @@ if (location.protocol === 'file:') {
           <div class="lsy_cover"><img src="img/lsy-music-hongkong.jpg" alt="新碟3"><span class="lsy_fav">♡+</span></div>
         </div>
       </div>
+
+      <!-- 真实数据库音乐列表 -->
+      <div class="lsy_sectionHead lsy_mt">
+        <span class="lsy_sectionTitle">🎵 热门专辑 TOP8（数据库）</span>
+      </div>
+      <div id="lsy_musicList" style="padding:0 12px 12px;"></div>
     </section>
 
     <!-- 频道面板6：同城 -->
@@ -521,5 +539,96 @@ if (location.protocol === 'file:') {
 <script src="js/douban.js"></script>
 <script src="js/lsy_drawer.js"></script>
 <script src="js/lsy_floating.js"></script>
+<script>
+/*
+ * 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-16 | 大模型：Claude
+ * 作用：从后端数据库加载真实的电影/书籍/音乐数据
+ */
+(function () {
+  const lsy_apiBase = 'http://127.0.0.1:8422/api';
+
+  // 渲染电影列表
+  async function lsy_loadMovies() {
+    try {
+      const resp = await fetch(lsy_apiBase + '/movies');
+      const json = await resp.json();
+      if (json.code !== 0 || !json.data) return;
+      const box = document.getElementById('lsy_movieList');
+      box.innerHTML = json.data.map((m, i) => `
+        <div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f0;">
+          <span style="font-weight:bold;color:${i < 3 ? '#e5484d' : '#999'};min-width:20px;">${i + 1}</span>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b style="font-size:14px;">${m.lsy_title}</b>
+              <span style="color:#ffb400;font-size:13px;font-weight:bold;">★ ${m.lsy_rating}</span>
+            </div>
+            <p style="font-size:12px;color:#888;margin:2px 0;">${m.lsy_director} · ${m.lsy_year} · ${m.lsy_genre}</p>
+            <p style="font-size:12px;color:#666;margin:0;">${m.lsy_summary}</p>
+          </div>
+        </div>
+      `).join('');
+    } catch (e) {
+      console.error('电影加载失败', e);
+      document.getElementById('lsy_movieList').innerHTML = '<p style="color:#999;font-size:12px;">后端未启动，请 npm start 后刷新</p>';
+    }
+  }
+
+  // 渲染书籍列表
+  async function lsy_loadBooks() {
+    try {
+      const resp = await fetch(lsy_apiBase + '/books');
+      const json = await resp.json();
+      if (json.code !== 0 || !json.data) return;
+      const box = document.getElementById('lsy_bookList');
+      box.innerHTML = json.data.map((b, i) => `
+        <div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f0;">
+          <span style="font-weight:bold;color:${i < 3 ? '#e5484d' : '#999'};min-width:20px;">${i + 1}</span>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b style="font-size:14px;">${b.lsy_title}</b>
+              <span style="color:#ffb400;font-size:13px;font-weight:bold;">★ ${b.lsy_rating}</span>
+            </div>
+            <p style="font-size:12px;color:#888;margin:2px 0;">${b.lsy_author} · ${b.lsy_year} · ${b.lsy_publisher}</p>
+            <p style="font-size:12px;color:#666;margin:0;">${b.lsy_summary}</p>
+          </div>
+        </div>
+      `).join('');
+    } catch (e) {
+      console.error('书籍加载失败', e);
+      document.getElementById('lsy_bookList').innerHTML = '<p style="color:#999;font-size:12px;">后端未启动，请 npm start 后刷新</p>';
+    }
+  }
+
+  // 渲染音乐列表
+  async function lsy_loadMusics() {
+    try {
+      const resp = await fetch(lsy_apiBase + '/musics');
+      const json = await resp.json();
+      if (json.code !== 0 || !json.data) return;
+      const box = document.getElementById('lsy_musicList');
+      box.innerHTML = json.data.map((m, i) => `
+        <div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f0;">
+          <span style="font-weight:bold;color:${i < 3 ? '#e5484d' : '#999'};min-width:20px;">${i + 1}</span>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b style="font-size:14px;">${m.lsy_album}</b>
+              <span style="color:#ffb400;font-size:13px;font-weight:bold;">★ ${m.lsy_rating}</span>
+            </div>
+            <p style="font-size:12px;color:#888;margin:2px 0;">${m.lsy_artist} · ${m.lsy_year} · ${m.lsy_genre}</p>
+            <p style="font-size:12px;color:#666;margin:0;">${m.lsy_summary}</p>
+          </div>
+        </div>
+      `).join('');
+    } catch (e) {
+      console.error('音乐加载失败', e);
+      document.getElementById('lsy_musicList').innerHTML = '<p style="color:#999;font-size:12px;">后端未启动，请 npm start 后刷新</p>';
+    }
+  }
+
+  lsy_loadMovies();
+  lsy_loadBooks();
+  lsy_loadMusics();
+})();
+</script>
 </body>
 </html>
