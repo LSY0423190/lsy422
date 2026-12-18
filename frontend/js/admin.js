@@ -69,15 +69,17 @@ function lsy_getMockData(url) {
   return lsy_mockData[filename] || null;
 }
 
-// 侧边栏视图切换：点击菜单切换右侧面板与标题
+// 侧边栏视图切换：点击菜单切换右侧面板与标题（同时适配侧边栏和手机菜单）
 function lsy_initMenu() {
-  var items = document.querySelectorAll('.lsy_menuMobile a[data-view]');
+  var items = document.querySelectorAll('.lsy_sidebarItem[data-view], .lsy_menuItem[data-view]');
   var titles = { dashboard: '数据看板', content: '内容管理', comment: '评论审核', user: '用户管理' };
   for (var i = 0; i < items.length; i++) {
     items[i].addEventListener('click', function (e) {
       e.preventDefault();
       var view = this.getAttribute('data-view');
-      for (var j = 0; j < items.length; j++) items[j].classList.remove('lsy_menuOn');
+      // 清空所有菜单的高亮（侧边栏 + 手机菜单）
+      var allMenu = document.querySelectorAll('.lsy_sidebarItem[data-view], .lsy_menuItem[data-view]');
+      for (var j = 0; j < allMenu.length; j++) allMenu[j].classList.remove('lsy_menuOn');
       this.classList.add('lsy_menuOn');
       var views = document.querySelectorAll('.lsy_view');
       for (var k = 0; k < views.length; k++) views[k].classList.remove('lsy_viewOn');

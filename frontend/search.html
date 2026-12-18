@@ -158,16 +158,85 @@ if (location.protocol === 'file:') {
   </div>
 
   <script>
-    /* 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-09 | 大模型：Claude */
+    /* 姓名：【刘思媛】 | 学号：【24002120422】 | 时间：2026-12-16 | 大模型：Claude */
     // 取消按钮 → 返回首页
     document.getElementById('lsy-cancelBtn').addEventListener('click', () => {
       location.href = 'index.html';
     });
-    // 输入框回车 → 跳到搜索结果（占位，后续可接 /api/search）
-    document.getElementById('lsy-searchInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const q = e.target.value.trim();
-        console.log('[搜索页] 用户输入：', q);
+
+    // 搜索结果容器（动态插入到 main 里）
+    const lsy_searchBody = document.querySelector('.lsy_searchBody');
+
+    // 输入框回车 → 调 /api/search 搜索真实数据
+    document.getElementById('lsy-searchInput').addEventListener('keydown', async (e) => {
+      if (e.key !== 'Enter') return;
+      const q = e.target.value.trim();
+      if (!q) return;
+
+      // 先清空旧内容，显示加载中
+      lsy_searchBody.innerHTML = '<p style="padding:20px;color:#999;">正在搜索「' + q + '」…</p>';
+
+      try {
+        const resp = await fetch('http://127.0.0.1:8422/api/search?keyword=' + encodeURIComponent(q));
+        const json = await resp.json();
+        if (json.code !== 0 || !json.data) {
+          lsy_searchBody.innerHTML = '<p style="padding:20px;color:#e5484d;">搜索失败：' + (json.msg || '未知错误') + '</p>';
+          return;
+        }
+        const { movies, books, musics } = json.data;
+
+        let html = '<div style="padding:12px 16px;">';
+        html += '<h2 style="font-size:16px;margin:12px 0 8px;">🔍 搜索：' + q + '</h2>';
+
+        // 电影结果
+        if (movies && movies.length) {
+          html += '<h3 style="font-size:14px;color:#e5484d;margin:12px 0 6px;">📽 电影（' + movies.length + '）</h3>';
+          movies.forEach(m => {
+            html += '<div style="padding:8px 0;border-bottom:1px solid #f0f0f0;">'
+              + '<b style="font-size:14px;">' + m.lsy_title + '</b>'
+              + '<span style="float:right;color:#ffb400;">★ ' + m.lsy_rating + '</span>'
+              + '<p style="font-size:12px;color:#888;margin:2px 0;">' + m.lsy_director + ' · ' + m.lsy_year + ' · ' + m.lsy_genre + '</p>'
+              + '<p style="font-size:12px;color:#666;margin:0;">' + m.lsy_summary + '</p>'
+              + '</div>';
+          });
+        }
+
+        // 书籍结果
+        if (books && books.length) {
+          html += '<h3 style="font-size:14px;color:#3aa856;margin:12px 0 6px;">📚 书籍（' + books.length + '）</h3>';
+          books.forEach(b => {
+            html += '<div style="padding:8px 0;border-bottom:1px solid #f0f0f0;">'
+              + '<b style="font-size:14px;">' + b.lsy_title + '</b>'
+              + '<span style="float:right;color:#ffb400;">★ ' + b.lsy_rating + '</span>'
+              + '<p style="font-size:12px;color:#888;margin:2px 0;">' + b.lsy_author + ' · ' + b.lsy_year + ' · ' + b.lsy_publisher + '</p>'
+              + '<p style="font-size:12px;color:#666;margin:0;">' + b.lsy_summary + '</p>'
+              + '</div>';
+          });
+        }
+
+        // 音乐结果
+        if (musics && musics.length) {
+          html += '<h3 style="font-size:14px;color:#f57c00;margin:12px 0 6px;">🎵 音乐（' + musics.length + '）</h3>';
+          musics.forEach(m => {
+            html += '<div style="padding:8px 0;border-bottom:1px solid #f0f0f0;">'
+              + '<b style="font-size:14px;">' + m.lsy_album + '</b>'
+              + '<span style="float:right;color:#ffb400;">★ ' + m.lsy_rating + '</span>'
+              + '<p style="font-size:12px;color:#888;margin:2px 0;">' + m.lsy_artist + ' · ' + m.lsy_year + ' · ' + m.lsy_genre + '</p>'
+              + '<p style="font-size:12px;color:#666;margin:0;">' + m.lsy_summary + '</p>'
+              + '</div>';
+          });
+        }
+
+        // 空结果
+        if ((!movies || !movies.length) && (!books || !books.length) && (!musics || !musics.length)) {
+          html += '<p style="padding:20px;color:#999;">没有找到与「' + q + '」相关的内容</p>';
+        }
+
+        html += '</div>';
+        lsy_searchBody.innerHTML = html;
+      } catch (e) {
+        console.error('搜索失败', e);
+        lsy_searchBody.innerHTML = '<p style="padding:20px;color:#e5484d;">后端未启动，请先 cd backend && npm start</p>';
       }
     });
   </script>

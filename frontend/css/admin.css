@@ -1,21 +1,77 @@
 /* ============================================================
-   豆瓣书影音后台管理页（手机端样式）
-   姓名：刘思媛 | 学号：24002120422 | 时间：2026-12-10 | 大模型：Claude
+   豆瓣书影音后台管理页（PC 端宽屏样式）
+   姓名：刘思媛 | 学号：24002120422 | 时间：2026-12-16 | 大模型：Claude
    ============================================================ */
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: #f5f5f5;
+  background: #f0f2f5;
   color: #222;
 }
 
-/* ---------- 手机容器（390px 居中） ---------- */
+/* ---------- PC 宽屏容器 ---------- */
 .lsy_admin {
-  width: 390px;
-  margin: 0 auto;
   min-height: 100vh;
-  background: #f5f5f5;
+  display: flex;
+  background: #f0f2f5;
+}
+
+/* ---------- 左侧深色侧边栏 ---------- */
+.lsy_sidebar {
+  width: 220px;
+  background: #1f2937;
+  color: #d1d5db;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+}
+.lsy_sidebarLogo {
+  padding: 20px 16px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  border-bottom: 1px solid #374151;
+}
+.lsy_sidebarLogo span { color: #00b51d; }
+.lsy_sidebarMenu {
+  flex: 1;
+  padding: 12px 0;
+}
+.lsy_sidebarItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #d1d5db;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: all .15s;
+}
+.lsy_sidebarItem:hover { background: #374151; color: #fff; }
+.lsy_sidebarItem.lsy_menuOn {
+  background: #374151;
+  color: #00b51d;
+  border-left-color: #00b51d;
+  font-weight: 600;
+}
+.lsy_sidebarFooter {
+  padding: 16px 20px;
+  font-size: 12px;
+  color: #6b7280;
+  border-top: 1px solid #374151;
+}
+
+/* ---------- 右侧主区域 ---------- */
+.lsy_right {
+  flex: 1;
+  margin-left: 220px;
   display: flex;
   flex-direction: column;
 }
@@ -25,56 +81,30 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 16px 12px;
+  padding: 16px 24px;
   background: #fff;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #e5e7eb;
   position: sticky;
   top: 0;
   z-index: 10;
 }
-.lsy_pageTitle { font-size: 18px; font-weight: 700; }
+.lsy_pageTitle { font-size: 20px; font-weight: 700; }
 .lsy_adminTag {
   background: #e6f9e9;
   color: #00b51d;
   border-radius: 12px;
-  padding: 4px 10px;
+  padding: 4px 12px;
   font-size: 12px;
   font-weight: 600;
 }
 
-/* ---------- 顶部菜单（横向滚动） ---------- */
-.lsy_sidebar {
-  display: none; /* 手机端隐藏左侧深色侧边栏 */
-}
-.lsy_menuMobile {
-  display: flex;
-  gap: 8px;
-  padding: 10px 16px;
-  background: #fff;
-  border-bottom: 1px solid #eee;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.lsy_menuMobile a {
-  flex: none;
-  padding: 8px 16px;
-  border-radius: 16px;
-  font-size: 14px;
-  color: #666;
-  text-decoration: none;
-  background: #f5f5f5;
-  white-space: nowrap;
-}
-.lsy_menuMobile a.lsy_menuOn {
-  background: #00b51d;
-  color: #fff;
-  font-weight: 600;
-}
+/* ---------- 隐藏手机端顶部菜单 ---------- */
+.lsy_menuMobile { display: none; }
 
-/* ---------- 主区域 ---------- */
+/* ---------- 主内容区 ---------- */
 .lsy_main {
   flex: 1;
-  padding: 12px 16px 20px;
+  padding: 20px 24px;
 }
 
 /* ---------- 视图切换 ---------- */
@@ -82,90 +112,100 @@ body {
 .lsy_view.lsy_viewOn { display: block; animation: lsy_fade .2s ease; }
 @keyframes lsy_fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* ---------- 统计卡片（2x2 网格） ---------- */
+/* ---------- 统计卡片（4 列） ---------- */
 .lsy_statGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-bottom: 14px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
 }
 .lsy_statCard {
   background: #fff;
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  border-left: 4px solid #00b51d;
 }
-.lsy_statCard h3 { font-size: 12px; color: #999; font-weight: 400; }
-.lsy_statValue { margin-top: 6px; font-size: 22px; font-weight: 800; color: #222; }
-.lsy_statTrend { margin-top: 4px; font-size: 11px; color: #00b51d; }
+.lsy_statCard h3 { font-size: 13px; color: #999; font-weight: 400; }
+.lsy_statValue { margin-top: 8px; font-size: 28px; font-weight: 800; color: #222; }
+.lsy_statTrend { margin-top: 4px; font-size: 12px; color: #00b51d; }
 .lsy_statTrend.lsy_down { color: #e5484d; }
 
 /* ---------- 面板盒 ---------- */
 .lsy_panelBox {
   background: #fff;
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 1px 4px rgba(0,0,0,.04);
-  margin-bottom: 14px;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  margin-bottom: 20px;
 }
-.lsy_boxTitle { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
-.lsy_activityList p { padding: 8px 0; border-bottom: 1px solid #f2f2f2; font-size: 13px; color: #555; }
+.lsy_boxTitle { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+.lsy_activityList p { padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-size: 14px; color: #555; }
 .lsy_activityList p:last-child { border-bottom: none; }
 .lsy_activityList b { color: #00b51d; }
 
 /* ---------- 工具栏 ---------- */
 .lsy_toolbar {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 16px;
+  align-items: center;
 }
 .lsy_searchInput {
   flex: 1;
-  padding: 8px 12px;
-  border: 1px solid #ddd;
+  max-width: 320px;
+  padding: 9px 14px;
+  border: 1px solid #d1d5db;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 14px;
   outline: none;
   background: #fff;
 }
 .lsy_searchInput:focus { border-color: #00b51d; }
-.lsy_tip { font-size: 12px; color: #999; padding: 8px 0; }
+.lsy_tip { font-size: 13px; color: #999; }
 .lsy_btn {
   border: none;
   border-radius: 8px;
-  padding: 8px 14px;
-  font-size: 13px;
+  padding: 9px 18px;
+  font-size: 14px;
   cursor: pointer;
   white-space: nowrap;
 }
 .lsy_btnPrimary { background: #00b51d; color: #fff; }
 .lsy_btnPrimary:hover { background: #00a31a; }
 
-/* ---------- 表格（卡片式） ---------- */
+/* ---------- 表格（PC 宽表） ---------- */
 .lsy_table {
   width: 100%;
   border-collapse: collapse;
   background: #fff;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0,0,0,.04);
-  font-size: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  font-size: 14px;
 }
 .lsy_table th, .lsy_table td {
-  padding: 10px 8px;
+  padding: 12px 14px;
   text-align: left;
-  border-bottom: 1px solid #f2f2f2;
+  border-bottom: 1px solid #f3f4f6;
 }
-.lsy_table th { background: #fafafa; color: #999; font-weight: 600; font-size: 11px; }
+.lsy_table th {
+  background: #f9fafb;
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 13px;
+}
 .lsy_table tr:last-child td { border-bottom: none; }
-.lsy_loading { text-align: center; color: #bbb; padding: 20px !important; font-size: 13px; }
+.lsy_table tr:hover td { background: #f9fafb; }
+.lsy_loading { text-align: center; color: #bbb; padding: 30px !important; font-size: 14px; }
 
 /* 状态徽章 */
 .lsy_badge {
   display: inline-block;
   border-radius: 10px;
-  padding: 2px 8px;
-  font-size: 11px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
 }
 .lsy_badgeGreen { background: #e6f9e9; color: #00b51d; }
 .lsy_badgeOrange { background: #fff3e0; color: #f57c00; }
@@ -174,10 +214,36 @@ body {
 .lsy_opBtn {
   border: none;
   background: none;
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
-  margin-right: 6px;
+  margin-right: 8px;
 }
 .lsy_opGreen { color: #00b51d; }
 .lsy_opRed { color: #e5484d; }
 .lsy_opGray { color: #999; }
+
+/* ---------- 响应式：窄屏退回手机布局 ---------- */
+@media (max-width: 768px) {
+  .lsy_sidebar { display: none; }
+  .lsy_right { margin-left: 0; }
+  .lsy_menuMobile {
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    overflow-x: auto;
+  }
+  .lsy_menuMobile a {
+    flex: none;
+    padding: 8px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    color: #666;
+    text-decoration: none;
+    background: #f5f5f5;
+    white-space: nowrap;
+  }
+  .lsy_menuMobile a.lsy_menuOn { background: #00b51d; color: #fff; }
+  .lsy_statGrid { grid-template-columns: repeat(2, 1fr); }
+}

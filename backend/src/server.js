@@ -23,6 +23,7 @@ lsy_app.use(express.static(path.join(__dirname, '../../frontend')));
 lsy_app.use('/api', require('./routes/lsy_healthRoute'));
 lsy_app.use('/api', require('./routes/lsy_userRoute'));
 lsy_app.use('/api', require('./routes/lsy_aiRoute'));
+lsy_app.use('/api', require('./routes/lsy_contentRoute'));
 
 lsy_app.listen(lsy_port, () => {
   console.log(`[lsy] 后端服务已启动：http://127.0.0.1:${lsy_port}`);

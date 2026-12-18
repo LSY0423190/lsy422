@@ -121,3 +121,15 @@
 
 - **说明**：后端用 Node 原生 fetch 调用 OpenAI 兼容接口（默认 DeepSeek `https://api.deepseek.com/v1/chat/completions`），密钥从 `backend/.env` 的 `LLM_API_KEY` 读取，前端不可见；未配置 key 时返回占位友好回答，不报错。
 - **修改时间**：2026-12-09
+
+---
+
+## 2026-12-16 新增书影音内容接口
+
+| 接口路径 | 方法 | 请求参数 | 响应格式示例 | 修改时间 |
+|---------|------|---------|-------------|---------|
+| /api/movies | GET | 无 | {"code":0,"msg":"成功","data":[{"lsy_title":"肖申克的救赎","lsy_rating":9.7,...}]} | 2026-12-16 |
+| /api/books | GET | 无 | {"code":0,"msg":"成功","data":[{"lsy_title":"红楼梦","lsy_rating":9.6,...}]} | 2026-12-16 |
+| /api/musics | GET | 无 | {"code":0,"msg":"成功","data":[{"lsy_album":"德彪西：月光","lsy_rating":9.4,...}]} | 2026-12-16 |
+
+| /api/search | GET | ?keyword=肖申克 | {"code":0,"msg":"成功","data":{"movies":[...],"books":[...],"musics":[...]}} | 2026-12-16 |
