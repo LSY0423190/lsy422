@@ -1,0 +1,14 @@
+{
+  "name": "lsy-douban-ai-cs",
+  "version": "1.0.0",
+  "description": "豆瓣书影音 AI 智能客服（刘思媛 24002120422）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

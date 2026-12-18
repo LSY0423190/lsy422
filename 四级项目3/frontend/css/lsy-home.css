@@ -1,0 +1,129 @@
+/* ============================================================
+   内置豆瓣首页样式（推荐流 + 底部 Tab + AI 浮球）
+   姓名：刘思媛 | 学号：24002120422 | 2026-12-08 | Kimi-K3
+   与豆瓣书影音项目统一：390px 居中、白底顶栏、豆绿 #00b51d
+   ============================================================ */
+
+.lsy_view { display: none; height: 100%; flex-direction: column; }
+.lsy_view.lsy_viewOn { display: flex; }
+
+/* 顶部栏 */
+.lsy_topbar {
+  height: 52px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lsy_hamburger { display: flex; flex-direction: column; gap: 4px; width: 24px; }
+.lsy_hamburger i { height: 2px; background: #333; border-radius: 1px; }
+
+.lsy_searchBox {
+  flex: 1;
+  height: 34px;
+  background: #f2f3f5;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+}
+.lsy_searchIcon { width: 16px; height: 16px; display: flex; }
+.lsy_searchIcon svg { width: 16px; height: 16px; }
+.lsy_searchText { font-size: 13px; color: #999; }
+
+.lsy_headIcon { width: 26px; height: 26px; display: flex; }
+.lsy_headIcon svg { width: 24px; height: 24px; }
+
+/* 动态/推荐 切换 */
+.lsy_tabrow {
+  display: flex;
+  gap: 20px;
+  padding: 10px 16px;
+  background: #fff;
+  border-bottom: 1px solid #f2f3f5;
+  flex-shrink: 0;
+}
+.lsy_tabItem2 { font-size: 15px; color: #999; }
+.lsy_tabItem2.lsy_tabOn2 { color: #222; font-weight: 600; position: relative; }
+.lsy_tabItem2.lsy_tabOn2::after {
+  content: '';
+  position: absolute;
+  left: 50%; bottom: -10px;
+  transform: translateX(-50%);
+  width: 20px; height: 3px; border-radius: 2px;
+  background: #00b51d;
+}
+
+/* 推荐流 */
+.lsy_mybody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.lsy_card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.lsy_cardHead { display: flex; align-items: center; margin-bottom: 10px; }
+.lsy_nick { font-size: 15px; font-weight: 600; color: #333; }
+.lsy_more { margin-left: auto; color: #bbb; }
+.lsy_cardText { font-size: 16px; line-height: 1.7; margin-bottom: 12px; color: #222; }
+.lsy_cardActions { display: flex; gap: 30px; color: #999; font-size: 14px; }
+
+/* 底部 Tabbar */
+.lsy_tabbar {
+  height: 60px;
+  background: #fff;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-shrink: 0;
+}
+.lsy_tabItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  font-size: 11px;
+  color: #999;
+}
+.lsy_tabItem svg { width: 22px; height: 22px; }
+.lsy_tabItem.lsy_tabOn { color: #00b51d; }
+.lsy_meCircle { width: 22px; height: 22px; border: 1.5px solid #999; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.lsy_meCircle svg { width: 16px; height: 16px; }
+
+/* AI 客服悬浮球 */
+.lsy_aiFab {
+  position: absolute;
+  right: 14px;
+  bottom: 78px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: #00b51d;
+  box-shadow: 0 4px 14px rgba(0, 181, 29, 0.45);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  animation: lsy_fabPulse 2.4s infinite;
+}
+.lsy_aiFab svg { width: 26px; height: 26px; }
+@keyframes lsy_fabPulse {
+  0% { box-shadow: 0 4px 14px rgba(0,181,29,.45), 0 0 0 0 rgba(0,181,29,.35); }
+  70% { box-shadow: 0 4px 14px rgba(0,181,29,.45), 0 0 0 12px rgba(0,181,29,0); }
+  100% { box-shadow: 0 4px 14px rgba(0,181,29,.45), 0 0 0 0 rgba(0,181,29,0); }
+}
